@@ -1,16 +1,19 @@
 /* Experience Section */
 /* ========================================================================== */
 
-import { useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Section, Heading, Card, CardContent } from '../../components/ui';
-import { experience, leadership, achievements } from '../../data';
-import type { ExperienceEntry, LeadershipEntry } from '../../data/types';
+import { experience, achievements } from '../../data';
+import type { ExperienceEntry } from '../../data/types';
+
+const CommunityLeadership = lazy(() => import('./CommunityLeadership'));
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ExperienceSection() {
+  const [showLeadership, setShowLeadership] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -18,9 +21,8 @@ export function ExperienceSection() {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      const entries = gsap.utils.toArray<HTMLElement>('.experience-entry');
+      const entries = gsap.utils.toArray<HTMLElement>('.experience-entry:not(.leadership-entry)');
       entries.forEach((entry) => {
-        // Entrance: subtle float-up as each entry enters viewport
         gsap.fromTo(
           entry,
           {
@@ -45,6 +47,14 @@ export function ExperienceSection() {
 
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    if (!showLeadership) return;
+    const timer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [showLeadership]);
 
   return (
     <div ref={sectionRef}>
@@ -76,33 +86,38 @@ export function ExperienceSection() {
           ))}
         </div>
 
-        {/* Leadership & Community */}
-        <div className="leadership-section">
-          <Heading level={3} variant="subsection" className="leadership-heading">
-            Community & Leadership
-          </Heading>
-          <div className="leadership-grid" role="list" aria-label="Leadership and community">
-            {leadership.map((entry: LeadershipEntry) => (
-              <Card key={entry.id} className="experience-entry leadership-entry" variant="default" role="listitem">
-                <CardContent>
-                  <header className="entry-header">
-                    <h3 className="entry-role">{entry.role}</h3>
-                    <div className="entry-meta">
-                      <span className="entry-org">{entry.organization}</span>
-                      <span className="entry-period">{entry.period}</span>
-                    </div>
-                  </header>
-                  <p className="entry-description text-secondary">{entry.description}</p>
-                  <ul className="entry-responsibilities">
-                    {entry.contributions.map((contrib: string, i: number) => (
-                      <li key={i}>{contrib}</li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+        {/* On-demand Community & Leadership Reveal */}
+        <div className="section-toggle-wrapper">
+          <button
+            type="button"
+            className="btn btn-secondary section-toggle-btn"
+            onClick={() => setShowLeadership((prev) => !prev)}
+            aria-expanded={showLeadership}
+            aria-controls="community-leadership-panel"
+          >
+            <span>community and leadership</span>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={`toggle-chevron ${showLeadership ? 'is-open' : ''}`}
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
         </div>
+
+        {showLeadership && (
+          <Suspense fallback={<p className="lazy-loading-note">Loading community and leadership…</p>}>
+            <CommunityLeadership />
+          </Suspense>
+        )}
 
         {/* Achievements */}
         {achievements.length > 0 && (

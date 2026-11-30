@@ -76,7 +76,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: Taped Polaroid Photo & Sketch Stickers */}
+          {/* Right Column: Clean Hero Image */}
           <div className="intro-visual">
             <div className="intro-polaroid-card">
               {profile.profilePhoto && (
@@ -89,12 +89,6 @@ export function HeroSection() {
                   />
                 </div>
               )}
-              <span className="intro-polaroid-caption">Dipankar · MANIT Bhopal</span>
-              
-              <div className="intro-sticker-note">
-                <span className="intro-sticker-title">// Focus</span>
-                <span className="intro-sticker-desc">Systems &amp; AI Integration</span>
-              </div>
             </div>
           </div>
         </div>

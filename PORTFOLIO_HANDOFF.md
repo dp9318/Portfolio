@@ -1181,3 +1181,34 @@ In release v2.4 (24 November 2026), visual styling was elevated to achieve authe
 - **Memory 11 (`PORTFOLIO_V2.6_DEPLOYMENT`):** `8477839b-c0f0-4dc3-965a-cb272509b50f`
 - **Memory 12 (`PORTFOLIO_V2.6_DESIGN_HISTORY`):** `f8427c88-3fac-40d3-8b71-217d8a6579b0`
 - **Memory 13 (`PORTFOLIO_V2.6_RULES`):** `062918a7-09bb-4b9b-bf79-22dec269f136`
+
+---
+
+## 20. Portfolio V2.8 — Paper-Note Hover, Grounded Motifs, Routing & Layout Refinements
+
+**Date:** 1 December 2026  
+**Status:** Implemented, locally verified (`npm run build` + headless Chromium multi-viewport & interaction suite), committed, and pushed to `origin/master`.
+
+### Summary of V2.8 Changes across Phases 1–6
+1. **Specification Alignment (`docs/PRD.md`, `docs/DESIGN.md`, `docs/CONTENT.md`, `docs/ARCHITECTURE.md`, `docs/TECH_STACK.md`):** Updated all specifications to v2.8 before source edits to remove legacy layout-lock contradictions and align with RECALL (`195081f5-657b-47fc-a578-57ce84464f75`).
+2. **Section & Data Pruning:** Removed `LearningSection.tsx`, `src/data/learning.ts`, `#learning` nav link, `Working Strengths`, `LeetCode`/`HackerRank` from Contact/profile, and Education scores/CGPA/focus/highlights (`src/data/types.ts`, `education.ts`, `skills.ts`, `profile.ts`).
+3. **Navbar, Typography & Hero Cleanup:** Removed `"Dipankar"` text from `Navigation.tsx` (preserving `DP` monogram home link), replaced `overflow-x: hidden` with `overflow-x: clip` on `html`/`body` (`globals.css`) so sticky nav holds cleanly, consolidated fonts to strictly 2 families (`Architects Daughter` + `Inter` in `index.html` and `variables.css`), and stripped caption/sticker overlays from `.intro-polaroid-card` (`HeroSection.tsx`).
+4. **Horizontal Projects, `/projects` Route, Lazy Toggles, Static Skills & Contact Copy:**
+   - Extracted `ProjectCard.tsx` and created `ProjectsPage.tsx` (`/projects`) via zero-dependency History API routing (`App.tsx`, `Navigation.tsx`, `SmoothScroll.tsx`) backed by `vercel.json`.
+   - Home renders **2** selected projects (`RECALL`, `AQIconic`) in a horizontal left-to-right split layout (`48%` image / `1fr` content on `>= 768px`, stacked on mobile) plus a paper `"see more"` CTA linking to `/projects`.
+   - Extracted lazy `CommunityLeadership.tsx` gated behind a `"community and leadership"` toggle in `ExperienceSection.tsx`.
+   - `EducationSection.tsx` displays Masters & Bachelors by default with a `"load more"` / `"show less"` toggle for Class XII and Class X.
+   - Stripped all `:hover`/`:active` transitions and transforms from `#skills` cards, tags, and note (`SkillsSection.tsx`, `components.css`).
+   - Removed `<Magnetic>` wrappers in `ContactSection.tsx` and wired click-to-copy buttons with consistent feedback for Email (`dipankarkumar626@gmail.com`), LinkedIn profile URL, GitHub username (`dp9318`), and Discord (`dp_9318`).
+5. **Paper-Note Hover & `dp9318` Background Motifs:**
+   - Replaced uniform upward card hover float with `transform-origin: top center`, `perspective(900px) rotateX(2.4deg) translateY(-1px)` on `:hover` and `:focus-visible` (`200ms cubic-bezier(0.22, 1, 0.36, 1)`), compact bottom-edge shadow shift, and `prefers-reduced-motion: reduce` fallback.
+   - Replaced generic/cosmic 11000px margin SVGs with `200x1400` vertical-repeating monoline `sketch-journey-{left,right}.svg` motifs grounded in RECALL (`SQLite`, `MCP`, vector nodes), AQIconic (`ESP32`, `Socket.IO`, `Qt/QML`), AI Food Analyzer (`YOLO` microscopy & spatial grid), and Power BI (`DAX` trend lines) at `0.08–0.11` opacity, completely hidden (`display: none`) below `1280px`.
+
+### Verification Summary
+- **`npm run build`:** Passed (`tsc && vite build`).
+- **Headless Chromium Verification (`verify_portfolio.mjs` against `vite preview`):**
+  - Zero console errors and zero broken images.
+  - Sticky navbar (`top: 0` after scroll) without `"Dipankar"`, `2` fonts loaded (`Architects Daughter` + `Inter`), clean hero portrait frame.
+  - Home displays `2` horizontal split project cards (`isHorizontalSplit: true`) + `"see more"` navigating to `/projects` (`6` cards, modal open/close, direct `/projects` reload, cross-route `/#experience` navigation).
+  - Lazy `"community and leadership"` reveal (`0` -> `3` cards -> `0`), Education toggle (`2` -> `4` -> `2` cards), static Skills hover (`transform: none`), Contact clipboard copy verified for Email, LinkedIn URL, GitHub `dp9318`, and Discord `dp_9318`.
+  - Zero horizontal overflow (`overflowPx <= 0`) across `375px`, `390px`, `768px`, `1024px`, `1280px`, and `1440px`; margin rails hidden (`display: none`) below `1280px` and visible at `1280px`/`1440px` (`0.08`/`0.11` opacity).

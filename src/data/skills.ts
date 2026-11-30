@@ -39,22 +39,6 @@ export const skills: SkillGroup[] = [
   },
 ];
 
-/* Working Strengths / Soft Skills */
-/* -------------------------------------------------------------------------- */
-
-export const workingStrengths = [
-  'Learning agility',
-  'Problem solving',
-  'Adaptability',
-  'Analytical thinking',
-  'Communication',
-  'Technical curiosity',
-  'Collaboration',
-  'Teaching / mentoring',
-  'Initiative',
-  'Creative thinking',
-];
-
 /* Current Priority Order (from CONTENT.md) */
 /* -------------------------------------------------------------------------- */
 

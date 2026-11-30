@@ -2,9 +2,9 @@
 ## Personal Engineering Portfolio — Dipankar Kumar
 
 **Document:** ARCHITECTURE.md  
-**Version:** 2.0  
-**Status:** V2.0 Architecture specification (Paper & Pencil Redesign)  
-**Date:** 24 November 2026
+**Version:** 2.8  
+**Status:** V2.8 Architecture specification (Refined Paper & Pencil + `/projects` route)  
+**Date:** 1 December 2026
 
 This document defines the technical structure of the portfolio application.
 
@@ -68,35 +68,29 @@ The portfolio should not introduce a database, CMS, authentication system, or AP
 
 # 3. Application Scope
 
-## V1 Structure
+## V2.8 Structure
 
-The initial application should function primarily as a single portfolio experience with logical sections.
+The portfolio operates as a lightweight two-route SPA (`/` and `/projects`) using browser History API navigation backed by `vercel.json` fallback rewrites.
 
-Recommended major sections:
+Home page (`/`) section order:
 
 ```text
-Home / Hero
+Hero / Intro (merged Hero + About, clean portrait photo)
     ↓
-About
+Selected Projects (2 horizontal left-to-right cards + "see more" -> /projects)
     ↓
-Projects
+Experience & Achievements (with on-demand "community and leadership" lazy reveal)
     ↓
-Experience / Journey
+Skills / Capabilities (static cards/tags, no Working Strengths)
     ↓
-Skills / Capabilities
+Education (Masters & Bachelors default + "load more" schooling toggle)
     ↓
-Education
-    ↓
-Current Learning
-    ↓
-Contact
+Contact (clipboard copy actions, no Magnetic cursor pull)
     ↓
 Footer
 ```
 
-The navigation should allow users to jump to major sections.
-
-A dedicated project-detail route may be introduced if the project content becomes sufficiently detailed.
+The dedicated `/projects` route renders all featured and additional projects with full interactive `ProjectDetailModal` inspection and navigation back to `/` or home anchors.
 
 ---
 
@@ -125,12 +119,10 @@ portfolio/
 │   │
 │   ├── sections/
 │   │   ├── Hero/
-│   │   ├── About/
 │   │   ├── Projects/
 │   │   ├── Experience/
 │   │   ├── Skills/
 │   │   ├── Education/
-│   │   ├── Learning/
 │   │   └── Contact/
 │   │
 │   ├── data/
@@ -222,13 +214,11 @@ Each major section should have a clear component boundary.
 For example:
 
 ```text
-HeroSection
-AboutSection
-ProjectsSection
-ExperienceSection
+HeroSection (merged Hero + About)
+ProjectsSection (Home 2-project horizontal preview + ProjectsPage /projects view)
+ExperienceSection (with lazy LeadershipSection reveal)
 SkillsSection
 EducationSection
-LearningSection
 ContactSection
 Footer
 ```
@@ -271,11 +261,10 @@ The exact schema should be defined during implementation.
 
 The same principle should apply to:
 
-- Experience
+- Experience & Leadership
 - Education
 - Skills
 - Social links
-- Current learning
 - Achievements
 
 This allows the content to be updated without changing UI components.
@@ -323,59 +312,39 @@ should not create an empty "Live Demo" button.
 
 # 8. Featured vs Additional Projects
 
-Projects should support a distinction between:
+Projects distinguish between:
 
-### Featured Projects
+### Featured Projects (Home Preview & `/projects`)
 
-The strongest projects used in the main Projects section.
+The strongest projects in `projectsData.featured`:
 
-Initial featured candidates:
-
+- RECALL
 - AQIconic
 - AI Food Analyzer
-- Video Game Sales Analysis
+- Video Game Sales Analysis (1971–2024)
 
-### Additional Projects
+On the home route (`/`), only the first **2** selected projects (`RECALL`, `AQIconic`) render in a horizontal left-to-right split layout, followed by a paper-styled `"see more"` button navigating to `/projects`.
 
-Projects that can be displayed lower in the page or through a "View More" mechanism.
+### All Projects Page (`/projects`)
 
-Examples:
+Displays the complete set of featured and additional projects (`RECALL`, `AQIconic`, `AI Food Analyzer`, `Video Game Sales Analysis`, `Epic Games Clone`, `Indian Credit Card Analysis`) with `ProjectDetailModal` inspection.
 
-- Epic Games Clone
-- Indian Credit Card Analysis
-
-The application should make this distinction data-driven rather than hardcoded into the visual components.
+The application makes this selection data-driven rather than hardcoded into the visual components.
 
 ---
 
 # 9. Routing Strategy
 
-## V1
+## V2.8 Two-Route SPA + Anchor Navigation
 
-A single-page experience is preferred.
-
-Navigation should use section anchors where practical:
+Uses zero-dependency browser History API routing (`window.location.pathname`, `window.history.pushState`, `popstate`) paired with `vercel.json` SPA rewrites (`/(.*) -> /index.html`):
 
 ```text
-/#about
-/#projects
-/#experience
-/#skills
-/#contact
+/           → Main portfolio landing page
+/projects   → Dedicated full projects catalog page
 ```
 
-This keeps the initial architecture simple.
-
-## Future Project Pages
-
-If detailed project pages are introduced, use a predictable route such as:
-
-```text
-/projects/aqiconic
-/projects/ai-food-analyzer
-```
-
-The route should be generated from project data rather than duplicating entire page implementations.
+Section links use anchors (`#projects`, `#experience`, `#skills`, `#education`, `#contact`). Clicking a section anchor while on `/projects` navigates to `/` and smoothly scrolls to the target section.
 
 ---
 
@@ -384,23 +353,23 @@ The route should be generated from project data rather than duplicating entire p
 Desktop:
 
 ```text
-Logo / Name
+DP (monogram home link — "Dipankar" label omitted)
 
-About
 Projects
 Experience
 Skills
+Education
 Contact
 ```
+
+- Sticky positioning (`position: sticky; top: 0`) preserved across scroll by using `overflow-x: clip` (not `overflow-x: hidden`) on `html`, `body`, and `.app-wrapper`.
 
 Mobile:
 
 - Compact navigation
 - Accessible menu trigger
 - Clear active/open state
-- Menu should close after navigation when appropriate
-
-Navigation should remain usable without JavaScript-dependent visual tricks where possible.
+- Menu closes after navigation when appropriate
 
 ---
 
@@ -520,12 +489,14 @@ The portfolio should avoid global state unless it becomes necessary.
 
 Most content is static.
 
-Local state may be appropriate for:
+Local state is used for:
 
+- Active route path (`/` vs `/projects`)
 - Mobile navigation open/close
-- Project filtering, if implemented
-- Modal/project detail visibility, if implemented
-- Theme preference, if implemented
+- Project modal selection (`selectedProject`)
+- On-demand Community & Leadership reveal (`showLeadership`)
+- Education schooling toggle (`showSchooling`)
+- Contact clipboard copied feedback (`copiedKey`)
 
 Do not add Redux, Zustand, or another state-management library solely for this portfolio unless there is a demonstrated requirement.
 
@@ -533,20 +504,17 @@ Do not add Redux, Zustand, or another state-management library solely for this p
 
 # 16. External Link Architecture
 
-External links should be centralized in profile/link data where practical.
-
-Example:
+External links are centralized in `src/data/profile.ts` and `src/data/projects.ts`:
 
 ```text
 github
 linkedin
-leetcode
-hackerrank
 resume
 email
+discordHandle
 ```
 
-The same values should not be copied manually into multiple components.
+LeetCode and HackerRank links are removed from Contact/Public links.
 
 External links should:
 
@@ -557,21 +525,15 @@ External links should:
 
 ---
 
-# 17. Email Interaction
+# 17. Contact & Clipboard Interaction
 
-The primary contact method is email.
+In the Contact section (`ContactSection.tsx`):
 
-The email CTA should use:
+- `<Magnetic>` cursor pull is removed from all contact elements.
+- Clicking **Email** (`dipankarkumar626@gmail.com`), **GitHub username** (`dp9318`), **LinkedIn profile** (`https://www.linkedin.com/in/dipankar-kumar-95bab1234`), or **Discord handle** (`dp_9318`) copies the corresponding value directly to the clipboard with consistent visual feedback (`Copied!` + checkmark icon).
+- External navigation links (`GitHub`, `LinkedIn`, `Resume`, project repo links) remain available separately in Hero, Navigation, and Project Detail Modals.
 
-```text
-mailto:dipankarkumar626@gmail.com
-```
-
-It should open a new mail compose interaction.
-
-Do not add a custom backend email service for V1.
-
-The portfolio should not expose API credentials or mail-service configuration in the frontend.
+Do not add a custom backend email service or expose API credentials.
 
 ---
 

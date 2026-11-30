@@ -14,7 +14,6 @@ export type {
   EducationEntry,
   Skill,
   SkillGroup,
-  LearningFocus,
   PortfolioContent,
 } from './types';
 
@@ -31,7 +30,4 @@ export { experience, leadership, achievements } from './experience';
 export { education } from './education';
 
 // Skills
-export { skills, workingStrengths, skillPriorityOrder } from './skills';
-
-// Learning
-export { learning } from './learning';
+export { skills, skillPriorityOrder } from './skills';

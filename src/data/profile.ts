@@ -8,8 +8,6 @@ import profilePhotoImg from '../assets/images/profile/profile.webp';
 export const iconKeys = {
   github: 'github',
   linkedin: 'linkedin',
-  leetcode: 'leetcode',
-  hackerrank: 'hackerrank',
   email: 'email',
   discord: 'discord',
   download: 'download',
@@ -52,18 +50,6 @@ export const socialLinks: SocialLink[] = [
     label: 'LinkedIn',
     url: 'https://www.linkedin.com/in/dipankar-kumar-95bab1234',
     icon: iconKeys.linkedin,
-    external: true,
-  },
-  {
-    label: 'LeetCode',
-    url: 'https://leetcode.com/u/Dipankar9318/',
-    icon: iconKeys.leetcode,
-    external: true,
-  },
-  {
-    label: 'HackerRank',
-    url: 'https://www.hackerrank.com/profile/dipankarkumar626',
-    icon: iconKeys.hackerrank,
     external: true,
   },
   {

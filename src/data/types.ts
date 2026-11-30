@@ -99,12 +99,9 @@ export interface LeadershipEntry {
 export interface EducationEntry {
   id: string;
   degree: string;
-  field: string;
   institution: string;
   period: string;
   location?: string;
-  cgpa?: string;
-  highlights?: string[];
   portfolioPriority: 'high' | 'medium' | 'low';
 }
 
@@ -123,13 +120,6 @@ export interface SkillGroup {
   note?: string; // e.g., "Active exploration"
 }
 
-/* Learning */
-export interface LearningFocus {
-  label: string;
-  items: string[];
-  category: 'primary' | 'exploration' | 'principle';
-}
-
 /* All Content */
 export interface PortfolioContent {
   profile: Profile;
@@ -138,5 +128,4 @@ export interface PortfolioContent {
   leadership: LeadershipEntry[];
   education: EducationEntry[];
   skills: SkillGroup[];
-  learning: LearningFocus[];
 }

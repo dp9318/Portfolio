@@ -2,8 +2,8 @@
 ## Personal Engineering Portfolio — Dipankar Kumar
 
 **Document:** CONTENT.md  
-**Version:** 1.0  
-**Status:** Initial content specification
+**Version:** 2.8  
+**Status:** Updated content specification (V2.8)
 
 This document defines the approved content and factual profile information for the portfolio.
 
@@ -19,7 +19,7 @@ The portfolio should use this document as the source of truth for personal, educ
 **Current Stage:** MCA student at Maulana Azad National Institute of Technology (MANIT), Bhopal  
 **Location:** Bhopal, Madhya Pradesh, India  
 **Email:** dipankarkumar626@gmail.com  
-**Profile Photo:** Yes
+**Profile Photo:** Yes (rendered cleanly in the hero image frame without overlaid text, badges, captions, or sticker metadata)
 
 ### Core Tagline
 
@@ -478,42 +478,38 @@ Use this selectively as supporting evidence of leadership, coordination, and cre
 
 # 14. Education
 
+Education entries omit scores, percentages, CGPA, focus, and coursework/learnings fields. **Masters** and **Bachelors** render by default; schooling entries (**Class XII** and **Class X**) are toggled on demand via a `"load more"` control.
+
 ## MCA — Maulana Azad National Institute of Technology (MANIT), Bhopal
 
 **Program:** Master of Computer Applications  
 **Period:** 2025 – 2028  
-**Status:** Current
-
-Do not prominently display CGPA unless needed for a specific context.
+**Location:** Bhopal, Madhya Pradesh, India  
+**Visibility:** Default
 
 ---
 
 ## B.Sc. (Hons.) Computer Science — College of Vocational Studies, University of Delhi
 
-**Period:** 2021 – 2024
-
-CGPA: 6.67
-
-This may be omitted from the primary visual hierarchy if space is limited.
+**Period:** 2021 – 2024  
+**Location:** Delhi, India  
+**Visibility:** Default
 
 ---
 
-## Class XII — D.A.V. Model School C.F.R.I., Dhanbad, Jharkhand
+## Class XII (Senior Secondary) — D.A.V. Model School C.F.R.I., Dhanbad, Jharkhand
 
 **Year:** 2021  
-**Stream:** PCM  
-**Score:** 87.4%
-
-This should be secondary information and may be omitted from the main portfolio if space is limited.
+**Location:** Dhanbad, Jharkhand, India  
+**Visibility:** Hidden by default (toggled via `"load more"`)
 
 ---
 
-## Class X — D.A.V. Model School C.F.R.I., Dhanbad, Jharkhand
+## Class X (Secondary) — D.A.V. Model School C.F.R.I., Dhanbad, Jharkhand
 
 **Year:** 2019  
-**Score:** 84%
-
-This should normally remain low-priority and may be omitted from the main portfolio.
+**Location:** Dhanbad, Jharkhand, India  
+**Visibility:** Hidden by default (toggled via `"load more"`)
 
 ---
 
@@ -538,53 +534,7 @@ Skills reflect current, defensible capability and are intentionally focused on c
 
 ---
 
-# 16. Soft Skills / Working Strengths
-
-These should be expressed as demonstrated behaviors rather than generic personality buzzwords.
-
-- Learning agility
-- Problem solving
-- Adaptability
-- Analytical thinking
-- Communication
-- Technical curiosity
-- Collaboration
-- Teaching / mentoring
-- Initiative
-- Creative thinking
-
-Avoid unsupported claims such as "exceptional leader", "expert communicator", or similar superlatives.
-
----
-
-# 17. Currently Learning / Exploring
-
-This section should make the portfolio feel alive.
-
-## Primary Focus
-
-- Software engineering
-- Application development
-- Java
-- Data Structures and Algorithms
-- C++ fundamentals
-- Backend development
-
-## Active Exploration
-
-- Machine Learning
-- Computer Vision
-- AI-assisted development
-- Systems integration
-- Real-time communication
-
-## Learning Principle
-
-New technologies should be presented in the context of the problems being solved.
-
-The portfolio should reinforce:
-
-> Learn the problem needs, then build it.
+*Note: Former Section 16 (`Soft Skills / Working Strengths`) and Section 17 (`Currently Learning / Exploring`) were intentionally removed in V2.8 to keep the portfolio focused and uncluttered.*
 
 ---
 
@@ -626,27 +576,22 @@ Replace this wording with the verified event outcome before public release if st
 
 ## GitHub
 
-https://github.com/dp9318
+- URL: https://github.com/dp9318
+- Username: `dp9318`
 
 ## LinkedIn
 
 https://www.linkedin.com/in/dipankar-kumar-95bab1234
 
-## LeetCode
-
-https://leetcode.com/u/Dipankar9318/
-
-## HackerRank
-
-https://www.hackerrank.com/profile/dipankarkumar626
-
 ## Email
 
-mailto:dipankarkumar626@gmail.com
+dipankarkumar626@gmail.com
 
 ## Discord
 
 dp_9318
+
+*(LeetCode and HackerRank links removed from Contact/Public Links in V2.8.)*
 
 ---
 
@@ -672,19 +617,21 @@ Let's build something useful.
 
 For opportunities, collaboration, or a technical conversation, email is the preferred contact method.
 
-## Primary Contact
+## Primary Contact (Click-to-Copy)
 
 Email:
 
 dipankarkumar626@gmail.com
 
-The email CTA should open a **new email compose window** using a mailto link.
+Clicking the Email card copies the email address directly to the clipboard with visual confirmation feedback (matching Discord).
 
-## Additional Contact Links
+## Additional Contact Copy Actions
 
-- LinkedIn
-- Discord: dp_9318
-- GitHub
+- LinkedIn profile URL (`https://www.linkedin.com/in/dipankar-kumar-95bab1234`) — click-to-copy
+- GitHub username (`dp9318`) — click-to-copy
+- Discord handle (`dp_9318`) — click-to-copy
+
+External profile navigation (`GitHub`, `LinkedIn`, `Resume`) remains available separately in the Hero, mobile navigation drawer, and project detail modals.
 
 Do not expose additional personal contact information.
 
@@ -750,15 +697,12 @@ Only publicly appropriate professional and educational information should be sho
 When space is limited, preserve content in this order:
 
 1. Identity / Hero
-2. Featured Projects
-3. About
-4. Experience
-5. Current Focus / Learning
-6. Skills
-7. Education
-8. Leadership / Community
-9. Additional Projects
-10. Secondary academic metrics
+2. Selected Projects (2 horizontal previews on `/`, full set on `/projects`)
+3. Experience & Achievements (with on-demand Community & Leadership)
+4. Skills
+5. Education (Masters & Bachelors default + schooling toggle)
+6. Contact
+7. Additional Projects (`/projects`)
 
 The site should never become crowded merely to include every item.
 

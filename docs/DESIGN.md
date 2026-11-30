@@ -2,9 +2,9 @@
 
 **Project:** Portfolio Build — Learn What the Problem Needs  
 **Document:** `DESIGN.md`  
-**Version:** 2.0  
-**Status:** Approved visual direction for the paper-and-pencil redesign  
-**Date:** 24 November 2026
+**Version:** 2.8  
+**Status:** Approved paper-and-pencil specification (V2.8 Layout, Motion & Motif Refinement)  
+**Date:** 1 December 2026
 
 ---
 
@@ -46,30 +46,25 @@ This is a **visual redesign, not a structural redesign**.
    - Do not show a Carbon selector or a one-option theme menu. The single theme should simply be the site's design system.
    - Keep one predictable root theme identifier if the current CSS architecture needs it, but it must always resolve to Carbon.
 
-### 2.2 Preserve exactly
+### 2.2 Approved V2.8 Structure & Preservation Rules
 
-The following are not part of the redesign scope and must remain structurally unchanged:
+The following structural boundaries govern the V2.8 paper-and-pencil portfolio:
 
-- React + TypeScript + Vite application architecture.
-- Existing `App` composition and section order:
-  1. Navigation
-  2. Hero
-  3. About
-  4. Projects
-  5. Experience
-  6. Skills
-  7. Education
-  8. Learning
-  9. Contact
-  10. Footer
-- Existing section/component boundaries and data-driven content approach.
-- Current content order, component positioning, container widths, grid structure, card count per row, section spacing, alignment, and responsive layout geometry.
-- Existing navigation destinations, anchors, project interactions/modal behavior, external links, email action, resume action, and mobile navigation behavior.
-- Existing structured data and project/experience content unless a separate content change is explicitly requested.
-- Existing accessibility behavior and responsive breakpoints.
-- Existing non-3D motion only where it is already used, works correctly, and remains subtle. Do not add a new animation framework.
+- React + TypeScript + Vite application architecture with zero-dependency client-side routing (`/` and `/projects`).
+- Approved `App` home page section order:
+  1. Navigation (sticky header with `DP` monogram; `"Dipankar"` label removed)
+  2. Hero / Introduction (merged Hero + About with clean portrait photo)
+  3. Selected Projects (2 horizontal left-to-right rows + `"see more"` button to `/projects`)
+  4. Experience & Achievements (plus on-demand `"community and leadership"` reveal)
+  5. Skills & Capabilities (static cards/tags, no Working Strengths)
+  6. Education (Masters & Bachelors by default + `"load more"` schooling toggle)
+  7. Contact (clipboard copy actions without Magnetic cursor pull)
+  8. Footer
+- Removed sections/elements: `Current Focus & Learning` section, `Working Strengths` subsection, `LeetCode` and `HackerRank` contact entries.
+- Existing data-driven content approach, accessible modal behavior, and responsive breakpoints.
+- Existing non-3D motion where restrained and subtle (`prefers-reduced-motion: reduce` respected). Do not add a new animation framework.
 
-**Do not rearrange, reorder, resize, or redesign the information architecture to imitate the reference screenshot.** Use the reference for material, texture, illustration, and linework only.
+**Do not copy the reference site's content or unrelated layout.** Use `docs/paper-pencil-sketch-reference.png` and `src/assets/images/sketch/sample-card.png` for material, texture, and linework only.
 
 ## 3. Reference Interpretation
 
@@ -162,7 +157,12 @@ Requirements:
 - Keep the same page background treatment through the entire portfolio so sections still feel like one coherent document.
 - Do not use a large photographic paper scan, a full-screen video, an animated particle layer, or a heavy filter.
 
-A faint pencil illustration may sit near the outer edges or behind a low-density area. It must not change the existing content bounds or conceal text. On mobile, decorative artwork may be reduced or hidden to preserve reading space.
+A faint pencil illustration layer sits in the outer desktop margins (`>= 1280px`) and **hides cleanly below `1280px`** so decorative rails never crowd or overlap the `1080px` content container on narrower screens.
+
+Background motif rules (V2.8):
+
+- Keep motifs low-opacity and restrained (`opacity` ~`0.05`–`0.14`, thin pencil/monoline strokes matching the paper/graphite aesthetic) so text readability is never compromised.
+- Ground motifs strictly in Dipankar's (`dp9318`) real engineering projects—such as **RECALL** (SQLite canonical ledger, MCP nodes, vector retrieval links), **AQIconic** (Qt/QML + ESP32/Socket.IO telemetry waveforms/nodes), **AI Food Analyzer** (Ultralytics YOLO microscopy bounding/segmentation marks), and **Power BI / DAX** sales trend sketches—rather than generic blobs, stars, cosmic themes, or unreferenced technologies.
 
 ## 6. Pencil Borders and Shadows
 
@@ -210,43 +210,41 @@ Keyboard focus must remain visible without relying on glow alone. Preserve a cle
 
 ## 8. Typography
 
-Typography should retain the current hierarchy and text sizes as closely as possible.
+The entire application is standardized to **exactly 2 font families**:
 
-- Keep body text in a highly readable system sans-serif stack.
-- A restrained hand-lettered/display typeface may be used for selected headings or small labels only if it is already available locally or can be added with an explicit, lightweight, properly licensed font asset.
-- Do not use a novelty handwritten font for long paragraphs, project descriptions, dates, dense metadata, or navigation body copy.
-- Do not make the text imitate the reference's intentionally distorted / placeholder wording. All existing portfolio content must remain accurate and legible.
-- Preserve current heading hierarchy, font sizing, line lengths, and responsive type behavior unless a small adjustment is needed to maintain contrast or prevent overflow.
+1. **`Architects Daughter`** (`--font-sketch`) — Display headings, section titles, project titles, buttons, and restrained sketch accents.
+2. **`Inter`** (`--font-sans`, with system sans-serif fallback) — Body copy, descriptions, metadata, tags, dates, and UI controls.
+
+- Remove extra font families (`Caveat`, `Patrick Hand`) so only 2 font families are loaded and applied site-wide.
+- Do not use the sketch font for long paragraphs, dense descriptions, or multi-line body copy.
+- Preserve clear heading hierarchy, legible line lengths, and WCAG AA+ contrast across all viewports.
 
 ## 9. Component Appearance
 
 ### Navigation
 
-- Preserve its current position, dimensions, links, and responsive behavior.
-- Replace glass/blur with an opaque paper surface or the existing paper canvas.
-- Use a graphite hand-drawn lower edge or outline where a border already exists.
-- Preserve a clear active link state; a short crimson pencil underline is acceptable.
-- Do not move navigation items or add the reference's extra icon rail/search controls.
+- Sticky top bar (`position: sticky; top: 0; z-index: var(--z-sticky)`) on solid paper surface (`paper-card.webp`) with a hand-drawn lower graphite edge; ensure ancestors use `overflow-x: clip` (never `overflow-x: hidden`) so sticky behavior remains intact.
+- Keep the `DP` monogram home link on the left and remove the `"Dipankar"` text label.
+- Preserve links (`Projects`, `Experience`, `Skills`, `Education`, `Contact`) and responsive mobile drawer behavior (`Learning` removed).
+- Route-aware anchor navigation: when on `/projects`, section links navigate cleanly back to `/` and scroll to the target section.
 
 ### Hero
 
-- Preserve the existing hero composition, text alignment, CTA positions, and spacing.
-- Remove the 3D scene entirely.
-- Use the paper texture and, only if it fits without changing geometry, one low-contrast pencil illustration as a supporting detail.
-- Do not add a new full-screen illustration, 3D replacement, or video.
+- Keep the 2-column intro composition: left column with tagline, concise summary, and action buttons; right column with the hero portrait image.
+- Strip all overlaid text, badges, captions, and extra sticker metadata from inside the hero image container—render only the portrait image cleanly inside its paper/pencil frame.
 
-### Cards and project details
+### Projects (Home Horizontal Preview & `/projects` Page)
 
-- Keep current card size, order, grid, image aspect ratio, content positions, and modal behavior.
-- Use opaque paper surfaces with pencil borders and a restrained graphite shadow.
-- Keep project screenshots crisp and unfiltered; do not put paper texture over screenshot content.
-- Use red accents for actionable links, selected details, or hover feedback only.
+- On `/`, display **2** selected projects in a **horizontal left-to-right split layout** (thumbnail on one side, details/tags/CTA on the other on tablet/desktop; stacked cleanly on narrow mobile), followed by a paper-styled `"see more"` button linking to `/projects`.
+- On `/projects`, display the full set of projects with interactive detail inspection via `ProjectDetailModal`.
+- Use opaque paper surfaces with pencil borders and a restrained graphite shadow; keep screenshots crisp and unfiltered.
 
-### Timeline, skills, education, and contact
+### Experience, Skills, Education, and Contact
 
-- Preserve current structure and positioning.
-- Apply the same paper/graphite visual language to existing borders and dividers.
-- Keep status and metadata readable. Do not turn every label into a decorative stamp.
+- **Experience & Leadership:** Show professional experience and achievements by default; reveal Community & Leadership lazily/conditionally behind a `"community and leadership"` button.
+- **Skills & Capabilities:** Display the 3 defensible skill groups and the note `"Skills reflect current, defensible capabilities rather than every technology I've encountered."` with **zero hover effects** on skill cards, skill tags, or the skills note. Remove `Working Strengths`.
+- **Education:** Render Masters and Bachelors by default with a `"load more"` toggle to show/hide schooling (`Class XII`, `Class X`); omit scores, percentages, CGPA, focus, and learnings fields.
+- **Contact:** Remove `<Magnetic>` cursor pull; remove LeetCode and HackerRank. Provide click-to-copy buttons (matching the Discord copy pattern and feedback) for Email (`dipankarkumar626@gmail.com`), GitHub username (`dp9318`), LinkedIn profile URL, and Discord (`dp_9318`).
 
 ### Modal, dropdowns, and mobile menu
 
@@ -265,24 +263,19 @@ Typography should retain the current hierarchy and text sizes as closely as poss
 
 The new visual identity should not become an animation showcase.
 
-- Remove all animation and interaction tied to the 3D scene.
-- Existing non-3D motion may remain if it is already part of the experience and does not alter layout, interfere with input, or reduce accessibility.
-- Prefer small opacity/position transitions, gentle card lift, and brief pencil/red feedback over large transformations.
-- Do not add scroll hijacking, continuous motion, cursor-following doodles, animated grain, or loading theatrics.
+- **Paper-Note Card Hover (`transform-origin: top center`):** Hoverable cards (Projects, Experience/Leadership/Achievements, Education, Contact primary card, Hero photo frame — **excluding Skills**) behave like a paper note pinned near its top edge whose bottom edge lifts slightly on `:hover` and `:focus-visible` (e.g., `perspective(900px) rotateX(2.5deg) translateY(-1px)` paired with a compact bottom-edge graphite shadow shift) rather than a uniform upward float with an expanding drop shadow.
+- Keep card hover transitions crisp (`180ms–220ms cubic-bezier(0.22, 1, 0.36, 1)`).
+- Remove `<Magnetic>` cursor pull from Contact elements.
+- Remove all hover transforms, shadow shifts, and highlight animations from the Skills & Capabilities section.
 - Respect `prefers-reduced-motion: reduce` and retain normal scrolling and interaction.
 - Keep native mobile scrolling and touch behavior reliable.
 
 ## 11. Layout and Responsive Behavior
 
-The layout is explicitly **locked** for this redesign.
-
-- Preserve the current max-width container, gutters, navbar height, section order, section spacing, grid columns, card proportions, alignment, and placement.
-- Preserve existing breakpoints and mobile stacking rules.
-- Do not copy the reference screenshot's two-column travel card layout.
-- Do not introduce sidebars, new floating navigation, extra sections, or new fixed UI elements.
-- Avoid decorative elements that expand the layout or cause content to shift.
-- No horizontal overflow at mobile, tablet, laptop, or desktop widths.
-- If a sketch decoration conflicts with readability at a smaller viewport, hide or simplify that decoration rather than moving the content.
+- Preserve the `1080px` max-width container, consistent section spacing, and paper continuity across `/` and `/projects`.
+- Use `overflow-x: clip` on `html`, `body`, and `.app-wrapper` so zero horizontal overflow occurs at `1440px`, `1280px`, `1024px`, `768px`, and `390px` without breaking `position: sticky` navigation.
+- Hide left (and outer margin) decorative background motifs below `1280px` so they never crowd or collide with the `1080px` content column.
+- Do not copy the reference screenshot's travel-card layout or introduce unapproved sidebars.
 
 ## 12. Accessibility and Performance
 
@@ -322,12 +315,11 @@ The redesign is accepted when:
 3. The Carbon identity is the only available theme; no theme selector or theme persistence remains.
 4. The red accent and its restrained hover/focus glow are retained.
 5. No 3D/WebGL scene or glassmorphism treatment remains.
-6. The current portfolio layout, section order, component architecture, positioning, and responsive geometry are preserved.
-7. Existing content, links, navigation, project modal behavior, and other interactions still work.
-8. Text and project screenshots remain crisp and readable.
-9. Mobile, tablet, laptop, and desktop layouts remain functional without horizontal overflow.
-10. Reduced-motion and keyboard-focus behavior remain accessible.
-11. `npm run build` passes, and the implementation agent reports exactly what was and was not verified.
+6. Exactly 2 fonts (`Architects Daughter` + `Inter`) are loaded and applied site-wide.
+7. Navigation stays sticky without `"Dipankar"`, hero image container shows no overlaid text/badges/captions, and hoverable cards use subtle top-pinned bottom-edge lift (with Skills static).
+8. Margin motifs reflect `dp9318` work at `0.05–0.14` opacity and hide below `1280px` with zero horizontal overflow at `1440px`, `1280px`, `1024px`, `768px`, and `390px`.
+9. Reduced-motion and keyboard-focus (`:focus-visible`) behavior remain accessible.
+10. `npm run build` passes, and all interactions (2-project horizontal preview + `/projects` page, modal, lazy leadership toggle, education schooling toggle, contact clipboard copies) are verified.
 
 ---
 

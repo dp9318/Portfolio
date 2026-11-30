@@ -1,13 +1,19 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, type MouseEvent as ReactMouseEvent } from 'react';
 import { Link } from '../../components/ui';
 import { Magnetic, useSmoothScroll } from '../motion';
+
+export type AppRoute = '/' | '/projects';
+
+export interface NavigationProps {
+  currentRoute: AppRoute;
+  onNavigate: (route: AppRoute, hash?: string) => void;
+}
 
 const navigationLinks = [
   { href: '#projects', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#education', label: 'Education' },
-  { href: '#learning', label: 'Learning' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -16,11 +22,11 @@ const socialLinks = [
   { href: 'https://www.linkedin.com/in/dipankar-kumar-95bab1234', label: 'LinkedIn', icon: 'linkedin' },
 ];
 
-export function Navigation() {
+export function Navigation({ currentRoute, onNavigate }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const { stop, start } = useSmoothScroll();
+  const { stop, start, scrollToTop } = useSmoothScroll();
 
   // Close menu on escape key
   useEffect(() => {
@@ -119,34 +125,67 @@ export function Navigation() {
     };
   }, [isOpen]);
 
-  // Close menu when clicking a link
-  const handleLinkClick = () => {
+  // Close menu and handle cross-route navigation when clicking a link
+  const handleLinkClick = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
     setIsOpen(false);
+    if (currentRoute === '/projects') {
+      event.preventDefault();
+      if (href === '#projects') {
+        scrollToTop();
+        return;
+      }
+      onNavigate('/', href);
+    }
+  };
+
+  const handleBrandClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    setIsOpen(false);
+    if (currentRoute === '/projects') {
+      event.preventDefault();
+      onNavigate('/');
+    } else {
+      event.preventDefault();
+      scrollToTop();
+    }
   };
 
   return (
     <nav className="navbar" role="navigation" aria-label="Main navigation">
       <div className="navbar-container container flex items-center justify-between">
         <Magnetic strength={0.2} activeScale={1.03}>
-          <Link href="#hero" className="navbar-brand" aria-label="Dipankar Kumar - Home">
+          <Link
+            href="/"
+            className="navbar-brand"
+            aria-label="Home"
+            onClick={handleBrandClick}
+          >
             <span className="navbar-logo-sketch">DP</span>
-            <span className="navbar-name">Dipankar</span>
           </Link>
         </Magnetic>
 
         {/* Desktop Navigation */}
         <div className="navbar-links">
-          {navigationLinks.map((link) => (
-            <Magnetic key={link.href} strength={0.2} activeScale={1.05}>
-              <Link
-                href={link.href}
-                className="navbar-link"
-                onClick={handleLinkClick}
-              >
-                {link.label}
-              </Link>
-            </Magnetic>
-          ))}
+          {navigationLinks.map((link) => {
+            const isProjectsPage = currentRoute === '/projects' && link.href === '#projects';
+            const resolvedHref = currentRoute === '/projects' && link.href !== '#projects'
+              ? `/${link.href}`
+              : currentRoute === '/projects' && link.href === '#projects'
+              ? '/projects'
+              : link.href;
+
+            return (
+              <Magnetic key={link.href} strength={0.2} activeScale={1.05}>
+                <Link
+                  href={resolvedHref}
+                  className={`navbar-link ${isProjectsPage ? 'navbar-link-active' : ''}`.trim()}
+                  aria-current={isProjectsPage ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                >
+                  {link.label}
+                </Link>
+              </Magnetic>
+            );
+          })}
         </div>
 
         {/* Mobile Menu Button */}
@@ -185,16 +224,26 @@ export function Navigation() {
       >
         <div className="mobile-menu-content container py-6">
           <div className="mobile-nav-links flex flex-col gap-4">
-            {navigationLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="mobile-nav-link text-lg font-medium text-primary hover:text-accent transition-colors py-2"
-                onClick={handleLinkClick}
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navigationLinks.map((link) => {
+              const isProjectsPage = currentRoute === '/projects' && link.href === '#projects';
+              const resolvedHref = currentRoute === '/projects' && link.href !== '#projects'
+                ? `/${link.href}`
+                : currentRoute === '/projects' && link.href === '#projects'
+                ? '/projects'
+                : link.href;
+
+              return (
+                <Link
+                  key={link.href}
+                  href={resolvedHref}
+                  className="mobile-nav-link text-lg font-medium text-primary hover:text-accent transition-colors py-2"
+                  aria-current={isProjectsPage ? 'page' : undefined}
+                  onClick={(e) => handleLinkClick(e, link.href)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           <div className="mobile-menu-footer">
@@ -207,7 +256,7 @@ export function Navigation() {
                   rel="noopener noreferrer"
                   className="mobile-social-link text-secondary hover:text-accent transition-colors"
                   aria-label={link.label}
-                  onClick={handleLinkClick}
+                  onClick={() => setIsOpen(false)}
                 >
                   {link.icon === 'github' && (
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

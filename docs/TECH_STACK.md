@@ -2,15 +2,15 @@
 ## Personal Engineering Portfolio — Dipankar Kumar
 
 **Document:** TECH_STACK.md  
-**Version:** 2.0  
-**Status:** V2.0 Paper & Pencil Redesign specification  
-**Date:** 24 November 2026
+**Version:** 2.8  
+**Status:** V2.8 Refined Paper & Pencil specification  
+**Date:** 1 December 2026
 
-This document defines the approved technology choices and implementation boundaries for Version 2.0 of the portfolio.
+This document defines the approved technology choices and implementation boundaries for Version 2.8 of the portfolio.
 
 ---
 
-# 1. V2.0 Stack Summary
+# 1. V2.8 Stack Summary
 
 | Area | Technology |
 |---|---|
@@ -18,7 +18,9 @@ This document defines the approved technology choices and implementation boundar
 | Language | TypeScript 7 |
 | Build Tool | Vite 8 |
 | Styling | Modern CSS (Carbon Paper & Pencil tokens, graphite borders) |
-| Motion | Subtle Framer Motion + Lenis smooth scroll |
+| Fonts | Strictly 2 families: `Architects Daughter` + `Inter` |
+| Routing | Zero-dependency Browser History API (`/` and `/projects`) + `vercel.json` rewrite |
+| Motion | Paper-note CSS lift (`transform-origin: top center`), GSAP ScrollTrigger, Lenis, Framer Motion (`Magnetic` on Hero/Nav CTAs only) |
 | 3D / WebGL | None (Removed in V2.0) |
 | Icons | Inline SVG |
 | Content | Local typed TypeScript data (`src/data/`) |
@@ -28,7 +30,7 @@ This document defines the approved technology choices and implementation boundar
 | Backend | None (Client-side static SPA) |
 | Database | None |
 | Authentication | None |
-| Email | `mailto:` link |
+| Contact | Click-to-copy clipboard buttons (Email, GitHub `dp9318`, LinkedIn URL, Discord `dp_9318`) |
 | Resume | External URL |
 | Memory & Persistence | RECALL (MCP Core integration) |
 
@@ -162,22 +164,25 @@ Do not use icon fonts unnecessarily.
 
 ---
 
-# 9. Animation & Motion (V2.0 Specification)
+# 9. Animation & Motion (V2.8 Specification)
 
 Animation is restrained, purposeful, and lightweight.
 
-V2.0 utilizes:
+V2.8 utilizes:
 
-- Subtle CSS transitions for hover, focus, and state feedback
-- Restrained Framer Motion for staggered section entrances and magnetic CTA pull
+- Subtle CSS paper-note bottom-edge hover transitions (`transform-origin: top center`, `180ms–220ms cubic-bezier(0.22, 1, 0.36, 1)`) on hoverable cards (excluding Skills, which remains static)
+- Restrained Framer Motion (`Magnetic` preserved for Hero/Nav CTAs; removed from Contact section)
 - Lenis for physics-based smooth scrolling with native mobile fallback
+- Lazy conditional mounting (`React.lazy`) for on-demand Community & Leadership reveal
 
-Explicitly prohibited / removed in V2.0:
+Explicitly prohibited / removed:
 
 - Three.js (removed)
 - WebGL 3D scenes (removed)
 - React Three Fiber & Drei (removed)
 - Heavy canvas animations or full-page visual effects
+- Hover animations inside the Skills & Capabilities section
+- Magnetic cursor pull on Contact elements
 
 The portfolio is an engineering notebook and portfolio, not an animation showcase.
 
@@ -185,31 +190,16 @@ The portfolio is an engineering notebook and portfolio, not an animation showcas
 
 # 10. Routing
 
-## V1 Preference
+## V2.8 Client-Side Routing (`/` and `/projects`)
 
-A single-page portfolio is preferred.
-
-Section navigation may use anchor links such as:
+Uses browser History API (`window.location.pathname`, `history.pushState`, `popstate`) without installing an external router package (`react-router-dom` is not needed for two routes), backed by `vercel.json` clean URLs & SPA rewrites:
 
 ```text
-#about
-#projects
-#experience
-#skills
-#contact
+/           → Main portfolio landing page (section anchors: #projects, #experience, #skills, #education, #contact)
+/projects   → Dedicated all-projects catalog page
 ```
 
-## React Router
-
-React Router should only be added when the project actually requires dedicated routes, such as:
-
-```text
-/projects/aqiconic
-/projects/ai-food-analyzer
-/projects/lms
-```
-
-Do not add React Router merely because it is commonly used in React projects.
+Section anchor links from `/projects` navigate back to `/` and scroll to the target section.
 
 ---
 
@@ -379,17 +369,14 @@ inside the deployed frontend bundle.
 
 # 18. Fonts
 
-Use a small, intentionally selected font stack.
+The application uses **strictly 2 font families** across the entire site:
 
-Prefer a web-safe/system-first strategy where practical.
+1. `Architects Daughter` (`--font-sketch`) — headings, display titles, buttons, and sketch accents.
+2. `Inter` (`--font-sans`) — body copy, UI controls, tags, and metadata.
 
-A hosted font may be introduced if it materially improves the approved design.
+Do not load extra handwritten or display fonts (`Caveat`, `Patrick Hand`, etc.) to preserve typography discipline and bundle/render performance.
 
-Do not load several font families.
-
-Keep typography simple and performance-conscious.
-
-The specific typefaces and weights belong in `DESIGN.md`.
+The specific typefaces and rules belong in `DESIGN.md`.
 
 ---
 

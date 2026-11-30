@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 interface SmoothScrollContextType {
   lenis: Lenis | null;
   scrollTo: (target: string | HTMLElement, offset?: number) => void;
+  scrollToTop: (immediate?: boolean) => void;
   stop: () => void;
   start: () => void;
 }
@@ -15,6 +16,7 @@ interface SmoothScrollContextType {
 const SmoothScrollContext = createContext<SmoothScrollContextType>({
   lenis: null,
   scrollTo: () => {},
+  scrollToTop: () => {},
   stop: () => {},
   start: () => {},
 });
@@ -105,15 +107,21 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   }, []);
 
   const scrollTo = (target: string | HTMLElement, offset: number = -80) => {
-    if (lenisRef.current) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lenisRef.current && !prefersReducedMotion) {
       lenisRef.current.scrollTo(target, { offset });
     } else {
-      if (typeof target === 'string') {
-        const el = document.querySelector(target);
-        el?.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+      const el = typeof target === 'string' ? document.querySelector(target) : target;
+      el?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    }
+  };
+
+  const scrollToTop = (immediate: boolean = false) => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: immediate || prefersReducedMotion });
+    } else {
+      window.scrollTo({ top: 0, behavior: immediate || prefersReducedMotion ? 'auto' : 'smooth' });
     }
   };
 
@@ -126,7 +134,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   };
 
   return (
-    <SmoothScrollContext.Provider value={{ lenis: lenisRef.current, scrollTo, stop, start }}>
+    <SmoothScrollContext.Provider value={{ lenis: lenisRef.current, scrollTo, scrollToTop, stop, start }}>
       {children}
     </SmoothScrollContext.Provider>
   );

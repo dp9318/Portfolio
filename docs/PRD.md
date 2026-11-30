@@ -3,8 +3,9 @@
 
 **Project:** Portfolio Build — Learn What the Problem Needs  
 **Document:** PRD  
-**Version:** 1.0  
-**Status:** Draft / Initial Build
+**Version:** 2.8  
+**Status:** Updated specification (Paper & Pencil V2.8 Refinements)  
+**Date:** 1 December 2026
 
 ---
 
@@ -30,7 +31,7 @@ Most developer portfolios focus heavily on technology lists, polished visuals, a
 
 This portfolio should solve a different problem:
 
-**Give a visitor a clear understanding of what Dipankar can build, how he approaches problems, what he has actually worked on, what he is currently learning, and how his capabilities are evolving.**
+**Give a visitor a clear understanding of what Dipankar can build, how he approaches problems, what he has actually worked on, and how his capabilities are evolving.**
 
 The portfolio must prioritize credibility and substance over exaggeration.
 
@@ -139,32 +140,23 @@ The initial portfolio should provide the following major areas.
 
 ### 7.1 Hero / Introduction
 
-The landing area should immediately communicate:
+The landing area combines the introduction and concise background in a compact two-column layout:
 
-- Name.
-- Professional identity / role.
-- Core philosophy.
-- A concise introduction.
-- Primary calls to action such as viewing projects, GitHub, LinkedIn, or resume.
-
-The hero should create context rather than attempting to explain the entire portfolio.
+- Left column: core tagline ("I learn what the problem needs and build it."), concise engineering summary, and primary calls to action (`View Projects`, `Contact Me`, `View Resume`, `GitHub`).
+- Right column: clean hero portrait image inside its paper/pencil frame without overlaid text, badges, captions, or extra metadata elements.
 
 ### 7.2 About
 
-A concise section explaining:
-
-- Current academic/professional stage.
-- Engineering interests.
-- General approach to learning and building.
-- Relevant background.
-
-The section should feel personal enough to establish identity while remaining professionally focused.
+Merged with the Hero introduction to keep initial vertical rhythm concise while preserving `#about` and `#intro` anchor targets.
 
 ### 7.3 Projects
 
 Projects are the primary evidence of practical engineering ability.
 
-Each project should support, where relevant:
+- **Home Page Preview:** Displays **2** selected projects in a horizontal left-to-right split layout (project media on one side, summary/tags/CTA on the other) plus a paper-styled `"see more"` button navigating to `/projects`.
+- **Dedicated Projects Page (`/projects`):** Displays the full set of featured and additional projects with interactive detail inspection.
+
+Each project supports, where relevant:
 
 - Project name.
 - Short description.
@@ -190,46 +182,30 @@ The project presentation should not imply that all projects have the same maturi
 
 The portfolio should communicate skills in a way that is useful and defensible.
 
-Skills should focus on currently relevant capabilities instead of becoming an exhaustive list of every tool previously used.
+- Skills focus on currently defensible capabilities grouped into `Programming`, `Application Development`, and `Tools`.
+- Items and cards in this section remain visually static without hover lift or highlight animations.
+- The former `Working Strengths` subsection is omitted to keep the capabilities view focused and compact.
 
-Where useful, skills may be grouped conceptually, such as:
+### 7.5 Experience & Leadership
 
-- Programming.
-- Software development.
-- Data / analytics.
-- AI / ML.
-- Databases.
-- Tools and platforms.
+This section includes:
 
-The exact visual and grouping strategy is defined in `DESIGN.md`.
+- Professional experience entries (`Ekara Financials`, `Outlier AI`) and achievements (`Smart India Hackathon`) shown by default.
+- Community & Leadership entries (`Catalyst Club`, `SKILLX Community`, `ENCRYPT`) gated behind a `"community and leadership"` button that lazily mounts and reveals the block on demand, keeping default page height compact.
 
-### 7.5 Experience / Leadership
+Entries emphasize actual responsibilities and outcomes rather than inflated titles.
 
-This section may include relevant:
+### 7.6 Education
 
-- Internships.
-- Community leadership.
-- Technical teaching.
-- Design/organizational leadership.
-- Other meaningful professional or technical experience.
-
-Entries should emphasize actual responsibilities and outcomes rather than inflated titles.
-
-### 7.6 Current Focus / Learning
-
-The portfolio should include a concise representation of what Dipankar is currently learning, exploring, or building.
-
-This is important because the portfolio is intended to represent an evolving engineer rather than a fixed skill set.
+- Displays **Masters** (`MCA — MANIT Bhopal`) and **Bachelors** (`B.Sc. (Hons.) Computer Science — University of Delhi`) by default.
+- Includes a `"load more"` toggle button to reveal and hide schooling details (`Class XII`, `Class X`).
+- Omits scores, percentages, CGPA, focus, and coursework/learnings fields from education entries.
 
 ### 7.7 Contact / Professional Links
 
-The portfolio should provide obvious access to relevant external profiles and contact methods, including where applicable:
-
-- GitHub.
-- LinkedIn.
-- Email.
-- Resume.
-- Other relevant professional links.
+- Email, GitHub username (`dp9318`), LinkedIn profile URL, and Discord handle (`dp_9318`) provide direct click-to-copy actions with visual confirmation feedback.
+- LeetCode and HackerRank links are excluded from the Contact section.
+- External GitHub/LinkedIn/Resume navigation links remain available elsewhere in the site (Hero / Navigation / Projects).
 
 ---
 
@@ -282,13 +258,11 @@ No core information or functionality should depend on a specific screen size.
 
 ### FR-02 — Navigation
 
-Visitors must be able to move between major sections easily.
-
-Navigation behavior should remain usable on small screens.
+Visitors must be able to move between major sections and between `/` and `/projects` easily via the sticky top navigation bar (showing the `DP` monogram without `"Dipankar"` text) and mobile drawer.
 
 ### FR-03 — Project Exploration
 
-Visitors must be able to inspect project summaries and access deeper project information or external resources.
+Visitors must be able to inspect the 2 horizontal featured project previews on `/`, navigate via `"see more"` to `/projects` for the full project catalog, and open the accessible project detail modal.
 
 ### FR-04 — External Links
 
@@ -372,19 +346,18 @@ The actual portfolio content is maintained in `CONTENT.md`.
 
 ## 12. Initial Release Scope (V1)
 
-The first release should establish a polished but focused foundation containing:
+The release establishes a focused, uncluttered engineering portfolio containing:
 
-- Hero / introduction.
-- About.
-- Selected projects.
-- Skills / capabilities.
-- Relevant experience / leadership.
-- Current focus / learning.
-- Contact and professional links.
-- Responsive behavior.
-- Basic accessibility.
+- Merged Hero / introduction (with clean portrait photo).
+- Selected projects (2 horizontal previews on `/`) plus dedicated `/projects` page.
+- Experience (with on-demand Community & Leadership reveal) & Achievements.
+- Skills / capabilities (static defensible grid, no Working Strengths).
+- Education (Masters & Bachelors default with schooling toggle; no scores/focus/learnings).
+- Contact (clipboard copy for Email, GitHub `dp9318`, LinkedIn URL, Discord `dp_9318`).
+- Responsive behavior with zero horizontal overflow (`overflow-x: clip`, margin motifs hidden below `1280px`).
+- Basic accessibility and reduced-motion support.
 - Basic SEO metadata.
-- Working external links.
+- Working external links in Hero / Navigation / Project modals.
 - Deployment-ready production build.
 
 V1 should prioritize **content quality, clarity, responsiveness, and credibility** over advanced functionality.
@@ -421,9 +394,8 @@ The portfolio succeeds when a new visitor can answer the following questions qui
 3. **What has he actually built?**
 4. **What problems has he worked on?**
 5. **What technologies can he currently work with?**
-6. **What is he currently learning or exploring?**
-7. **Where can I verify or explore his work?**
-8. **How can I contact him?**
+6. **Where can I verify or explore his work?**
+7. **How can I contact or copy his details?**
 
 A successful portfolio should leave the visitor with a clear impression of a **curious, practical, honest, technically capable, and continuously developing engineer**.
 
