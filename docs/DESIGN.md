@@ -157,11 +157,11 @@ Requirements:
 - Keep the same page background treatment through the entire portfolio so sections still feel like one coherent document.
 - Do not use a large photographic paper scan, a full-screen video, an animated particle layer, or a heavy filter.
 
-A faint pencil illustration layer sits in the outer desktop margins (`>= 1280px`) and **hides cleanly below `1280px`** so decorative rails never crowd or overlap the `1080px` content container on narrower screens.
+A balanced pencil illustration layer sits in the outer desktop margins (`>= 1280px`) and **hides cleanly below `1280px`** so decorative rails never crowd or overlap the `1080px` content container on narrower screens.
 
 Background motif rules (V2.8):
 
-- Keep motifs low-opacity and restrained (`opacity` ~`0.05`–`0.14`, thin pencil/monoline strokes matching the paper/graphite aesthetic) so text readability is never compromised.
+- Keep motifs muted enough that foreground text/cards remain clearly dominant, while clearly legible (`opacity` `0.24` at `1280px` and `0.30` at `1440px+`, crisp monoline pencil/red-pen strokes matching the paper/graphite aesthetic).
 - Ground motifs strictly in Dipankar's (`dp9318`) real engineering projects—such as **RECALL** (SQLite canonical ledger, MCP nodes, vector retrieval links), **AQIconic** (Qt/QML + ESP32/Socket.IO telemetry waveforms/nodes), **AI Food Analyzer** (Ultralytics YOLO microscopy bounding/segmentation marks), and **Power BI / DAX** sales trend sketches—rather than generic blobs, stars, cosmic themes, or unreferenced technologies.
 
 ## 6. Pencil Borders and Shadows
@@ -317,7 +317,7 @@ The redesign is accepted when:
 5. No 3D/WebGL scene or glassmorphism treatment remains.
 6. Exactly 2 fonts (`Architects Daughter` + `Inter`) are loaded and applied site-wide.
 7. Navigation stays sticky without `"Dipankar"`, hero image container shows no overlaid text/badges/captions, and hoverable cards use subtle top-pinned bottom-edge lift (with Skills static).
-8. Margin motifs reflect `dp9318` work at `0.05–0.14` opacity and hide below `1280px` with zero horizontal overflow at `1440px`, `1280px`, `1024px`, `768px`, and `390px`.
+8. Margin motifs reflect `dp9318` work cleanly (`0.24` opacity at `1280px`, `0.30` at `1440px+`) and hide below `1280px` with zero horizontal overflow at `1440px`, `1280px`, `1024px`, `768px`, and `390px`.
 9. Reduced-motion and keyboard-focus (`:focus-visible`) behavior remain accessible.
 10. `npm run build` passes, and all interactions (2-project horizontal preview + `/projects` page, modal, lazy leadership toggle, education schooling toggle, contact clipboard copies) are verified.
 

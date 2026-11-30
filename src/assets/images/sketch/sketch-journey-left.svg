@@ -1,95 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 1400" width="200" height="1400" fill="none">
-  <!-- Subtle margin drafting rule & tick marks -->
-  <line x1="16" y1="0" x2="16" y2="1400" stroke="#4D4943" stroke-width="1" stroke-dasharray="6 8" opacity="0.55" />
-  <g stroke="#6E6A63" stroke-width="1" opacity="0.6">
-    <line x1="12" y1="120" x2="22" y2="120" />
-    <line x1="12" y1="420" x2="22" y2="420" />
-    <line x1="12" y1="740" x2="22" y2="740" />
-    <line x1="12" y1="1060" x2="22" y2="1060" />
+  <!-- Margin drafting rule & tick marks -->
+  <line x1="16" y1="0" x2="16" y2="1400" stroke="#3D3934" stroke-width="1.3" stroke-dasharray="6 8" opacity="0.78" />
+  <g stroke="#4A4640" stroke-width="1.3" opacity="0.82">
+    <line x1="11" y1="120" x2="23" y2="120" />
+    <line x1="11" y1="420" x2="23" y2="420" />
+    <line x1="11" y1="740" x2="23" y2="740" />
+    <line x1="11" y1="1060" x2="23" y2="1060" />
   </g>
 
   <!-- 1. RECALL: Canonical SQLite Ledger, Precedence & Vector Retrieval Nodes -->
   <g stroke-linecap="round" stroke-linejoin="round">
     <!-- SQLite canonical ledger cylinder -->
-    <ellipse cx="76" cy="96" rx="30" ry="9" stroke="#282522" stroke-width="1.6" />
-    <path d="M 46 96 L 46 138 C 46 146 106 146 106 138 L 106 96" stroke="#282522" stroke-width="1.6" />
-    <path d="M 46 117 C 46 125 106 125 106 117" stroke="#5E5A54" stroke-width="1.2" />
-    <text x="58" y="114" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#282522">SQLite</text>
+    <ellipse cx="76" cy="96" rx="30" ry="9" stroke="#22201D" stroke-width="2" />
+    <path d="M 46 96 L 46 138 C 46 146 106 146 106 138 L 106 96" stroke="#22201D" stroke-width="2" />
+    <path d="M 46 117 C 46 125 106 125 106 117" stroke="#4A4640" stroke-width="1.5" />
+    <text x="56" y="114" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#22201D">SQLite</text>
 
     <!-- Precedence hierarchy path to MCP node -->
-    <path d="M 106 118 C 132 118 134 152 108 170" stroke="#E10600" stroke-width="1.4" stroke-dasharray="4 3" />
-    <rect x="44" y="170" width="68" height="26" rx="3" stroke="#282522" stroke-width="1.5" />
-    <text x="56" y="187" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#282522">MCP CORE</text>
+    <path d="M 106 118 C 132 118 134 152 108 170" stroke="#E10600" stroke-width="1.8" stroke-dasharray="4 3" />
+    <rect x="44" y="170" width="68" height="26" rx="3" stroke="#22201D" stroke-width="1.9" />
+    <text x="54" y="187" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#22201D">MCP CORE</text>
 
     <!-- Vector retrieval nodes -->
-    <line x1="78" y1="196" x2="54" y2="246" stroke="#5E5A54" stroke-width="1.2" />
-    <line x1="78" y1="196" x2="106" y2="246" stroke="#E10600" stroke-width="1.3" />
-    <line x1="54" y1="246" x2="106" y2="246" stroke="#5E5A54" stroke-width="1.1" stroke-dasharray="3 3" />
-    <line x1="54" y1="246" x2="80" y2="288" stroke="#5E5A54" stroke-width="1.2" />
-    <line x1="106" y1="246" x2="80" y2="288" stroke="#282522" stroke-width="1.2" />
-    <circle cx="54" cy="246" r="5" stroke="#282522" stroke-width="1.5" />
-    <circle cx="106" cy="246" r="5" stroke="#E10600" stroke-width="1.5" />
-    <circle cx="80" cy="288" r="5" stroke="#282522" stroke-width="1.5" />
-    <text x="42" y="314" font-family="'Architects Daughter', sans-serif" font-size="11" fill="#4D4943">recall · ctx</text>
+    <line x1="78" y1="196" x2="54" y2="246" stroke="#4A4640" stroke-width="1.5" />
+    <line x1="78" y1="196" x2="106" y2="246" stroke="#E10600" stroke-width="1.65" />
+    <line x1="54" y1="246" x2="106" y2="246" stroke="#4A4640" stroke-width="1.4" stroke-dasharray="3 3" />
+    <line x1="54" y1="246" x2="80" y2="288" stroke="#4A4640" stroke-width="1.5" />
+    <line x1="106" y1="246" x2="80" y2="288" stroke="#22201D" stroke-width="1.6" />
+    <circle cx="54" cy="246" r="5" stroke="#22201D" stroke-width="1.9" />
+    <circle cx="106" cy="246" r="5" stroke="#E10600" stroke-width="1.9" />
+    <circle cx="80" cy="288" r="5" stroke="#22201D" stroke-width="1.9" />
+    <text x="40" y="315" font-family="'Architects Daughter', sans-serif" font-size="12" fill="#36332F">recall · ctx</text>
   </g>
 
   <!-- 2. AQIconic: ESP32 Hardware Pins & Socket.IO Telemetry Waveform -->
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="44" y="446" width="62" height="58" rx="3" stroke="#282522" stroke-width="1.6" />
-    <rect x="52" y="454" width="46" height="42" stroke="#5E5A54" stroke-width="1" />
-    <text x="58" y="479" font-family="'Inter', sans-serif" font-size="9" font-weight="600" fill="#282522">ESP32</text>
+    <rect x="44" y="446" width="62" height="58" rx="3" stroke="#22201D" stroke-width="2" />
+    <rect x="52" y="454" width="46" height="42" stroke="#4A4640" stroke-width="1.3" />
+    <text x="57" y="479" font-family="'Inter', sans-serif" font-size="9.5" font-weight="700" fill="#22201D">ESP32</text>
 
     <!-- GPIO pins -->
-    <line x1="34" y1="458" x2="44" y2="458" stroke="#282522" stroke-width="1.5" />
-    <line x1="34" y1="470" x2="44" y2="470" stroke="#282522" stroke-width="1.5" />
-    <line x1="34" y1="482" x2="44" y2="482" stroke="#282522" stroke-width="1.5" />
-    <line x1="34" y1="494" x2="44" y2="494" stroke="#282522" stroke-width="1.5" />
-    <line x1="106" y1="458" x2="116" y2="458" stroke="#282522" stroke-width="1.5" />
-    <line x1="106" y1="470" x2="116" y2="470" stroke="#E10600" stroke-width="1.6" />
-    <line x1="106" y1="482" x2="116" y2="482" stroke="#282522" stroke-width="1.5" />
-    <line x1="106" y1="494" x2="116" y2="494" stroke="#282522" stroke-width="1.5" />
+    <line x1="34" y1="458" x2="44" y2="458" stroke="#22201D" stroke-width="1.9" />
+    <line x1="34" y1="470" x2="44" y2="470" stroke="#22201D" stroke-width="1.9" />
+    <line x1="34" y1="482" x2="44" y2="482" stroke="#22201D" stroke-width="1.9" />
+    <line x1="34" y1="494" x2="44" y2="494" stroke="#22201D" stroke-width="1.9" />
+    <line x1="106" y1="458" x2="116" y2="458" stroke="#22201D" stroke-width="1.9" />
+    <line x1="106" y1="470" x2="116" y2="470" stroke="#E10600" stroke-width="2" />
+    <line x1="106" y1="482" x2="116" y2="482" stroke="#22201D" stroke-width="1.9" />
+    <line x1="106" y1="494" x2="116" y2="494" stroke="#22201D" stroke-width="1.9" />
 
     <!-- Bus trace to Socket.IO waveform -->
-    <path d="M 116 470 L 138 470 L 138 538 L 40 538" stroke="#5E5A54" stroke-width="1.3" />
-    <polyline points="36,592 54,592 64,568 74,610 86,576 96,596 112,584 134,592" stroke="#E10600" stroke-width="1.6" />
-    <line x1="36" y1="592" x2="140" y2="592" stroke="#6E6A63" stroke-width="0.9" stroke-dasharray="3 3" />
-    <circle cx="86" cy="576" r="2.5" fill="#E10600" />
-    <text x="38" y="630" font-family="'Architects Daughter', sans-serif" font-size="11" fill="#4D4943">socket.io tx</text>
+    <path d="M 116 470 L 138 470 L 138 538 L 40 538" stroke="#4A4640" stroke-width="1.6" />
+    <polyline points="36,592 54,592 64,568 74,610 86,576 96,596 112,584 134,592" stroke="#E10600" stroke-width="2" />
+    <line x1="36" y1="592" x2="140" y2="592" stroke="#4A4640" stroke-width="1.2" stroke-dasharray="3 3" />
+    <circle cx="86" cy="576" r="3" fill="#E10600" />
+    <text x="36" y="631" font-family="'Architects Daughter', sans-serif" font-size="12" fill="#36332F">socket.io tx</text>
   </g>
 
   <!-- 3. AI Food Analyzer: Ultralytics YOLO Microscopy & Segmentation Marks -->
   <g stroke-linecap="round" stroke-linejoin="round">
     <!-- Microscope viewport circle -->
-    <circle cx="84" cy="836" r="44" stroke="#282522" stroke-width="1.5" />
-    <circle cx="84" cy="836" r="34" stroke="#5E5A54" stroke-width="1" stroke-dasharray="3 3" />
+    <circle cx="84" cy="836" r="44" stroke="#22201D" stroke-width="1.9" />
+    <circle cx="84" cy="836" r="34" stroke="#4A4640" stroke-width="1.3" stroke-dasharray="3 3" />
     <!-- Reticle ticks -->
-    <line x1="34" y1="836" x2="50" y2="836" stroke="#5E5A54" stroke-width="1" />
-    <line x1="118" y1="836" x2="134" y2="836" stroke="#5E5A54" stroke-width="1" />
-    <line x1="84" y1="786" x2="84" y2="802" stroke="#5E5A54" stroke-width="1" />
-    <line x1="84" y1="870" x2="84" y2="886" stroke="#5E5A54" stroke-width="1" />
+    <line x1="34" y1="836" x2="50" y2="836" stroke="#4A4640" stroke-width="1.3" />
+    <line x1="118" y1="836" x2="134" y2="836" stroke="#4A4640" stroke-width="1.3" />
+    <line x1="84" y1="786" x2="84" y2="802" stroke="#4A4640" stroke-width="1.3" />
+    <line x1="84" y1="870" x2="84" y2="886" stroke="#4A4640" stroke-width="1.3" />
 
     <!-- YOLO bounding box corner brackets -->
-    <path d="M 62 820 L 62 812 L 70 812" stroke="#E10600" stroke-width="1.6" />
-    <path d="M 100 812 L 108 812 L 108 820" stroke="#E10600" stroke-width="1.6" />
-    <path d="M 62 852 L 62 860 L 70 860" stroke="#E10600" stroke-width="1.6" />
-    <path d="M 100 860 L 108 860 L 108 852" stroke="#E10600" stroke-width="1.6" />
+    <path d="M 62 820 L 62 812 L 70 812" stroke="#E10600" stroke-width="2" />
+    <path d="M 100 812 L 108 812 L 108 820" stroke="#E10600" stroke-width="2" />
+    <path d="M 62 852 L 62 860 L 70 860" stroke="#E10600" stroke-width="2" />
+    <path d="M 100 860 L 108 860 L 108 852" stroke="#E10600" stroke-width="2" />
 
     <!-- Rod-shaped bacterial contour segmentation marks -->
-    <rect x="69" y="828" width="24" height="8" rx="4" stroke="#282522" stroke-width="1.3" transform="rotate(-18 81 832)" />
-    <rect x="76" y="841" width="22" height="7" rx="3.5" stroke="#282522" stroke-width="1.3" transform="rotate(14 87 844)" />
-    <text x="48" y="904" font-family="'Architects Daughter', sans-serif" font-size="11" fill="#4D4943">yolo · mask</text>
+    <rect x="69" y="828" width="24" height="8" rx="4" stroke="#22201D" stroke-width="1.65" transform="rotate(-18 81 832)" />
+    <rect x="76" y="841" width="22" height="7" rx="3.5" stroke="#22201D" stroke-width="1.65" transform="rotate(14 87 844)" />
+    <text x="46" y="905" font-family="'Architects Daughter', sans-serif" font-size="12" fill="#36332F">yolo · mask</text>
   </g>
 
   <!-- 4. Agent & API Architecture Flow -->
   <g stroke-linecap="round" stroke-linejoin="round">
-    <rect x="38" y="1090" width="52" height="24" rx="2" stroke="#282522" stroke-width="1.4" />
-    <text x="46" y="1106" font-family="'Inter', sans-serif" font-size="8" font-weight="600" fill="#282522">AGENT</text>
-    <line x1="90" y1="1102" x2="112" y2="1102" stroke="#E10600" stroke-width="1.4" />
-    <rect x="112" y="1090" width="54" height="24" rx="2" stroke="#282522" stroke-width="1.4" />
-    <text x="118" y="1106" font-family="'Inter', sans-serif" font-size="8" font-weight="600" fill="#282522">FASTAPI</text>
-    <path d="M 139 1114 L 139 1148 L 86 1148" stroke="#5E5A54" stroke-width="1.2" stroke-dasharray="4 3" />
-    <rect x="44" y="1136" width="42" height="24" rx="2" stroke="#282522" stroke-width="1.4" />
-    <text x="52" y="1152" font-family="'Inter', sans-serif" font-size="8" font-weight="600" fill="#282522">LEDGER</text>
-    <text x="44" y="1184" font-family="'Architects Daughter', sans-serif" font-size="11" fill="#4D4943">sys · flow</text>
+    <rect x="38" y="1090" width="52" height="24" rx="2" stroke="#22201D" stroke-width="1.8" />
+    <text x="46" y="1106" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#22201D">AGENT</text>
+    <line x1="90" y1="1102" x2="112" y2="1102" stroke="#E10600" stroke-width="1.8" />
+    <rect x="112" y="1090" width="54" height="24" rx="2" stroke="#22201D" stroke-width="1.8" />
+    <text x="117" y="1106" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#22201D">FASTAPI</text>
+    <path d="M 139 1114 L 139 1148 L 86 1148" stroke="#4A4640" stroke-width="1.5" stroke-dasharray="4 3" />
+    <rect x="44" y="1136" width="42" height="24" rx="2" stroke="#22201D" stroke-width="1.8" />
+    <text x="50" y="1152" font-family="'Inter', sans-serif" font-size="8.5" font-weight="700" fill="#22201D">LEDGER</text>
+    <text x="42" y="1185" font-family="'Architects Daughter', sans-serif" font-size="12" fill="#36332F">sys · flow</text>
   </g>
 </svg>
