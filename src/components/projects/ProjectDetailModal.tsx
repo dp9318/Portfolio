@@ -1,7 +1,7 @@
 /* Project Detail Modal Component */
 /* ========================================================================== */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Tag } from '../../components/ui';
 import type { Project } from '../../data/types';
 import { useSmoothScroll } from '../motion';
@@ -13,11 +13,21 @@ export interface ProjectDetailModalProps {
 }
 
 export function ProjectDetailModal({ project, isOpen, onClose }: ProjectDetailModalProps) {
+  const [viewerIndex, setViewerIndex] = useState<number | null>(null);
+  const [zoom, setZoom] = useState<number>(1);
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const { stop, start } = useSmoothScroll();
+  const images = project?.images ?? [];
+
+  useEffect(() => {
+    if (!isOpen) {
+      setViewerIndex(null);
+      setZoom(1);
+    }
+  }, [isOpen, project?.id]);
 
   // Handle focus management, body scroll lock, and keyboard navigation
   useEffect(() => {
@@ -46,8 +56,45 @@ export function ProjectDetailModal({ project, isOpen, onClose }: ProjectDetailMo
       }
     }, 50);
 
-    // Keyboard navigation: Escape key to close, Tab key trap
+    // Keyboard navigation: Escape key to close viewer or modal, arrows/zoom in viewer, Tab key trap
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (viewerIndex !== null) {
+        if (event.key === 'Escape') {
+          event.stopPropagation();
+          setViewerIndex(null);
+          setZoom(1);
+          return;
+        }
+        if (event.key === 'ArrowRight' && images.length > 1) {
+          event.preventDefault();
+          setViewerIndex((prev) => (prev === null ? 0 : (prev + 1) % images.length));
+          setZoom(1);
+          return;
+        }
+        if (event.key === 'ArrowLeft' && images.length > 1) {
+          event.preventDefault();
+          setViewerIndex((prev) => (prev === null ? 0 : (prev - 1 + images.length) % images.length));
+          setZoom(1);
+          return;
+        }
+        if (event.key === '+' || event.key === '=') {
+          event.preventDefault();
+          setZoom((z) => Math.min(2.5, Number((z + 0.5).toFixed(1))));
+          return;
+        }
+        if (event.key === '-') {
+          event.preventDefault();
+          setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(1))));
+          return;
+        }
+        if (event.key === '0') {
+          event.preventDefault();
+          setZoom(1);
+          return;
+        }
+        return;
+      }
+
       if (event.key === 'Escape') {
         event.stopPropagation();
         onCloseRef.current();
@@ -88,7 +135,7 @@ export function ProjectDetailModal({ project, isOpen, onClose }: ProjectDetailMo
       // Resume Lenis smooth scroll
       start();
     };
-  }, [isOpen, stop, start]);
+  }, [isOpen, stop, start, viewerIndex, images.length]);
 
   if (!isOpen || !project) return null;
 
@@ -151,18 +198,36 @@ export function ProjectDetailModal({ project, isOpen, onClose }: ProjectDetailMo
               </section>
             )}
 
-            {(project.images && project.images.length > 0) && (
+            {(images.length > 0) && (
               <section className="modal-section">
                 <h3 className="modal-section-title">Screenshots</h3>
                 <div className="modal-images">
-                  {project.images.map((img, idx) => (
-                    <div key={idx} className="modal-image-item">
+                  {images.map((img, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      className="modal-image-item modal-image-btn"
+                      onClick={() => {
+                        setViewerIndex(idx);
+                        setZoom(1);
+                      }}
+                      aria-label={`Open zoomed photo viewer for ${getScreenshotAlt(project.name, img, idx)}`}
+                    >
                       <img
                         src={img}
                         alt={getScreenshotAlt(project.name, img, idx)}
                         loading="lazy"
                       />
-                    </div>
+                      <span className="modal-image-zoom-badge" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                          <circle cx="11" cy="11" r="8" />
+                          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                          <line x1="11" y1="8" x2="11" y2="14" />
+                          <line x1="8" y1="11" x2="14" y2="11" />
+                        </svg>
+                        Zoom
+                      </span>
+                    </button>
                   ))}
                 </div>
               </section>
@@ -268,6 +333,110 @@ export function ProjectDetailModal({ project, isOpen, onClose }: ProjectDetailMo
           </footer>
         </div>
       </div>
+
+      {viewerIndex !== null && images[viewerIndex] && (
+        <div
+          className="photo-viewer-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Photo viewer: ${getScreenshotAlt(project.name, images[viewerIndex], viewerIndex)}`}
+          onClick={() => {
+            setViewerIndex(null);
+            setZoom(1);
+          }}
+        >
+          <div className="photo-viewer-toolbar" onClick={(e) => e.stopPropagation()}>
+            <span className="photo-viewer-counter">
+              {viewerIndex + 1} / {images.length} — {getScreenshotAlt(project.name, images[viewerIndex], viewerIndex)}
+            </span>
+            <div className="photo-viewer-controls">
+              <button
+                type="button"
+                className="photo-viewer-btn"
+                onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(1))))}
+                disabled={zoom <= 1}
+                aria-label="Zoom out"
+              >
+                -
+              </button>
+              <span className="photo-viewer-zoom-readout">{Math.round(zoom * 100)}%</span>
+              <button
+                type="button"
+                className="photo-viewer-btn"
+                onClick={() => setZoom((z) => Math.min(2.5, Number((z + 0.5).toFixed(1))))}
+                disabled={zoom >= 2.5}
+                aria-label="Zoom in"
+              >
+                +
+              </button>
+              <button
+                type="button"
+                className="photo-viewer-btn"
+                onClick={() => setZoom(1)}
+                disabled={zoom === 1}
+              >
+                Reset
+              </button>
+              <button
+                type="button"
+                className="photo-viewer-btn photo-viewer-close"
+                onClick={() => {
+                  setViewerIndex(null);
+                  setZoom(1);
+                }}
+                aria-label="Close photo viewer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+
+          <div className="photo-viewer-stage" onClick={(e) => e.stopPropagation()}>
+            {images.length > 1 && (
+              <button
+                type="button"
+                className="photo-viewer-nav photo-viewer-prev"
+                onClick={() => {
+                  setViewerIndex((viewerIndex - 1 + images.length) % images.length);
+                  setZoom(1);
+                }}
+                aria-label="Previous photo"
+              >
+                ‹
+              </button>
+            )}
+
+            <div className={`photo-viewer-scroll ${zoom > 1 ? 'is-zoomed' : ''}`}>
+              <img
+                src={images[viewerIndex]}
+                alt={getScreenshotAlt(project.name, images[viewerIndex], viewerIndex)}
+                className={`photo-viewer-img ${zoom > 1 ? 'is-zoomed' : ''}`}
+                style={
+                  zoom > 1
+                    ? { width: `${Math.round(zoom * 82)}vw`, maxWidth: 'none', maxHeight: 'none' }
+                    : undefined
+                }
+                onClick={() => setZoom((z) => (z > 1 ? 1 : 2))}
+                title={zoom > 1 ? 'Click to reset zoom' : 'Click to zoom in'}
+              />
+            </div>
+
+            {images.length > 1 && (
+              <button
+                type="button"
+                className="photo-viewer-nav photo-viewer-next"
+                onClick={() => {
+                  setViewerIndex((viewerIndex + 1) % images.length);
+                  setZoom(1);
+                }}
+                aria-label="Next photo"
+              >
+                ›
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }

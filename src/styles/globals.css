@@ -142,8 +142,16 @@ main {
 }
 
 /* Typography Base */
-h1, h2, h3, h4, h5, h6 {
+h1, h2 {
   font-family: var(--font-sketch);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+h3, h4, h5, h6 {
+  font-family: var(--font-sans);
   font-weight: var(--font-weight-bold);
   line-height: var(--leading-tight);
   color: var(--color-text-primary);
@@ -172,11 +180,6 @@ p {
 a {
   color: var(--color-accent);
   text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-a:hover {
-  color: var(--color-accent-hover);
 }
 
 a:focus-visible {
@@ -227,10 +230,6 @@ button:disabled {
   background: var(--color-border-pencil);
   border-radius: var(--radius-full);
   border: 2px solid var(--color-background);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent);
 }
 
 /* Layout Primitives */
@@ -293,7 +292,7 @@ button:disabled {
   padding: var(--space-2) var(--space-4);
   background: var(--color-accent);
   color: #FFFFFF;
-  font-family: var(--font-sketch);
+  font-family: var(--font-sans);
   border: 2px solid var(--color-border-strong);
   box-shadow: var(--pencil-shadow-sm);
   border-radius: var(--radius-sm);

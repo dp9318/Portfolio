@@ -2,9 +2,9 @@
 
 **Project:** Portfolio Build — Learn What the Problem Needs  
 **Document:** `DESIGN.md`  
-**Version:** 2.8  
-**Status:** Approved paper-and-pencil specification (V2.8 Layout, Motion & Motif Refinement)  
-**Date:** 1 December 2026
+**Version:** 2.9  
+**Status:** Approved paper-and-pencil specification (V2.9 Magnetism, Photo Viewer, Typography & Browser Performance)  
+**Date:** 12 December 2026
 
 ---
 
@@ -263,10 +263,9 @@ The entire application is standardized to **exactly 2 font families**:
 
 The new visual identity should not become an animation showcase.
 
-- **Paper-Note Card Hover (`transform-origin: top center`):** Hoverable cards (Projects, Experience/Leadership/Achievements, Education, Contact primary card, Hero photo frame — **excluding Skills**) behave like a paper note pinned near its top edge whose bottom edge lifts slightly on `:hover` and `:focus-visible` (e.g., `perspective(900px) rotateX(2.5deg) translateY(-1px)` paired with a compact bottom-edge graphite shadow shift) rather than a uniform upward float with an expanding drop shadow.
-- Keep card hover transitions crisp (`180ms–220ms cubic-bezier(0.22, 1, 0.36, 1)`).
-- Remove `<Magnetic>` cursor pull from Contact elements.
-- Remove all hover transforms, shadow shifts, and highlight animations from the Skills & Capabilities section.
+- **Magnetism & Selective Red Hover:** Clamped GPU-composited `<Magnetic>` pull (`0.06`–`0.14`, `2.5px`–`5px` max offset, no scale) is applied across header navigation controls, cards, buttons, and skill tags (excluding the static `.skills-note` disclaimer card and the plain `"Hi there!"` header text). The header keeps plain handwriting text `"Hi there!"` with no effects and standard nav hover underlines; `"View Details"` project CTAs and `.skill-tag` tiles turn crimson red (`--color-accent`) with white text on hover.
+- **Project Photo Viewer:** Clicking any screenshot in the project detail modal opens a full-viewport zoomable photo viewer with zoom in/out (`100%`–`250%`), click-to-toggle zoom, panning, prev/next navigation, and `Escape` dismissal.
+- **Browser Rendering Performance:** Use native compositor scrolling (no JS wheel hijacking) and single-octave lightweight SVG filters on primary cards only so Chrome, Brave, and Firefox remain smooth.
 - Respect `prefers-reduced-motion: reduce` and retain normal scrolling and interaction.
 - Keep native mobile scrolling and touch behavior reliable.
 
@@ -316,7 +315,7 @@ The redesign is accepted when:
 4. The red accent and its restrained hover/focus glow are retained.
 5. No 3D/WebGL scene or glassmorphism treatment remains.
 6. Exactly 2 fonts (`Architects Daughter` + `Inter`) are loaded and applied site-wide.
-7. Navigation stays sticky without `"Dipankar"`, hero image container shows no overlaid text/badges/captions, and hoverable cards use subtle top-pinned bottom-edge lift (with Skills static).
+7. Navigation stays sticky with plain handwriting greeting `"Hi there!"` (no magnetic/hover effects on the brand text), hero image container shows no overlaid text/badges/captions, `Architects Daughter` is restricted to top-level section/hero headings (`h1`/`h2`), the hero motto line, and `"Hi there!"` while all card titles/subheadings (`h3`–`h6`) and content use `Inter`, `"View Details"` and `.skill-tag` tiles highlight red on hover while `.skills-note` has no magnetism, project modal screenshots open in a zoomable photo viewer, and Footer includes `"This is a vibe-coded site!"`.
 8. Margin motifs reflect `dp9318` work cleanly (`0.24` opacity at `1280px`, `0.30` at `1440px+`) and hide below `1280px` with zero horizontal overflow at `1440px`, `1280px`, `1024px`, `768px`, and `390px`.
 9. Reduced-motion and keyboard-focus (`:focus-visible`) behavior remain accessible.
 10. `npm run build` passes, and all interactions (2-project horizontal preview + `/projects` page, modal, lazy leadership toggle, education schooling toggle, contact clipboard copies) are verified.

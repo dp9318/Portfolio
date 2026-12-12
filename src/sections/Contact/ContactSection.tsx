@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Section, Heading } from '../../components/ui';
+import { Magnetic } from '../../components/motion';
 import { profile } from '../../data';
 
 type CopyKey = 'email' | 'linkedin' | 'github' | 'discord';
@@ -81,59 +82,67 @@ export function ContactSection() {
         For opportunities, collaboration, or a technical conversation, click any contact card below to copy details directly.
       </p>
       <div className="contact-links">
-        <button
-          type="button"
-          className="contact-primary contact-primary-btn"
-          onClick={() => copyToClipboard('email', profile.email)}
-          aria-label={`Copy email address ${profile.email} to clipboard`}
-          title="Click to copy email address"
-        >
-          <span className="contact-label contact-label-row" aria-live="polite">
-            {copiedKey === 'email' ? 'Copied email!' : 'Email'}
-            <CopyIcon copied={copiedKey === 'email'} />
-          </span>
-          <span className="contact-value">{profile.email}</span>
-        </button>
+        <Magnetic strength={0.08} maxOffset={4}>
+          <button
+            type="button"
+            className="contact-primary contact-primary-btn"
+            onClick={() => copyToClipboard('email', profile.email)}
+            aria-label={`Copy email address ${profile.email} to clipboard`}
+            title="Click to copy email address"
+          >
+            <span className="contact-label contact-label-row" aria-live="polite">
+              {copiedKey === 'email' ? 'Copied email!' : 'Email'}
+              <CopyIcon copied={copiedKey === 'email'} />
+            </span>
+            <span className="contact-value">{profile.email}</span>
+          </button>
+        </Magnetic>
 
         <div className="contact-secondary">
-          <button
-            type="button"
-            className="contact-link contact-copy-btn"
-            onClick={() => copyToClipboard('linkedin', LINKEDIN_URL)}
-            aria-label="Copy LinkedIn profile URL to clipboard"
-            title="Click to copy LinkedIn profile URL"
-          >
-            <span aria-live="polite">
-              {copiedKey === 'linkedin' ? 'Copied LinkedIn!' : 'LinkedIn'}
-            </span>
-            <CopyIcon copied={copiedKey === 'linkedin'} />
-          </button>
+          <Magnetic strength={0.12} maxOffset={4}>
+            <button
+              type="button"
+              className="contact-link contact-copy-btn"
+              onClick={() => copyToClipboard('linkedin', LINKEDIN_URL)}
+              aria-label="Copy LinkedIn profile URL to clipboard"
+              title="Click to copy LinkedIn profile URL"
+            >
+              <span aria-live="polite">
+                {copiedKey === 'linkedin' ? 'Copied LinkedIn!' : 'LinkedIn'}
+              </span>
+              <CopyIcon copied={copiedKey === 'linkedin'} />
+            </button>
+          </Magnetic>
 
-          <button
-            type="button"
-            className="contact-link contact-copy-btn"
-            onClick={() => copyToClipboard('github', GITHUB_USERNAME)}
-            aria-label={`Copy GitHub username ${GITHUB_USERNAME} to clipboard`}
-            title="Click to copy GitHub username"
-          >
-            <span aria-live="polite">
-              {copiedKey === 'github' ? 'Copied username!' : `GitHub: ${GITHUB_USERNAME}`}
-            </span>
-            <CopyIcon copied={copiedKey === 'github'} />
-          </button>
+          <Magnetic strength={0.12} maxOffset={4}>
+            <button
+              type="button"
+              className="contact-link contact-copy-btn"
+              onClick={() => copyToClipboard('github', GITHUB_USERNAME)}
+              aria-label={`Copy GitHub username ${GITHUB_USERNAME} to clipboard`}
+              title="Click to copy GitHub username"
+            >
+              <span aria-live="polite">
+                {copiedKey === 'github' ? 'Copied username!' : `GitHub: ${GITHUB_USERNAME}`}
+              </span>
+              <CopyIcon copied={copiedKey === 'github'} />
+            </button>
+          </Magnetic>
 
-          <button
-            type="button"
-            className="contact-link contact-copy-btn"
-            onClick={() => copyToClipboard('discord', discordHandle)}
-            aria-label={`Copy Discord handle ${discordHandle} to clipboard`}
-            title="Click to copy Discord handle"
-          >
-            <span aria-live="polite">
-              {copiedKey === 'discord' ? 'Copied handle!' : `Discord: ${discordHandle}`}
-            </span>
-            <CopyIcon copied={copiedKey === 'discord'} />
-          </button>
+          <Magnetic strength={0.12} maxOffset={4}>
+            <button
+              type="button"
+              className="contact-link contact-copy-btn"
+              onClick={() => copyToClipboard('discord', discordHandle)}
+              aria-label={`Copy Discord handle ${discordHandle} to clipboard`}
+              title="Click to copy Discord handle"
+            >
+              <span aria-live="polite">
+                {copiedKey === 'discord' ? 'Copied handle!' : `Discord: ${discordHandle}`}
+              </span>
+              <CopyIcon copied={copiedKey === 'discord'} />
+            </button>
+          </Magnetic>
         </div>
       </div>
     </Section>

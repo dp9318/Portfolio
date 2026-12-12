@@ -3,7 +3,7 @@ import { Section, Heading } from '../../components/ui';
 import { ProjectCard, ProjectDetailModal } from '../../components/projects';
 import { projectsData } from '../../data';
 import type { Project } from '../../data/types';
-import { useSmoothScroll } from '../../components/motion';
+import { useSmoothScroll, Magnetic } from '../../components/motion';
 
 export interface ProjectsPageProps {
   onBackHome: () => void;
@@ -29,29 +29,31 @@ export function ProjectsPage({ onBackHome }: ProjectsPageProps) {
   return (
     <Section id="all-projects" aria-labelledby="all-projects-heading" variant="default" className="projects-page-section">
       <div className="projects-page-header">
-        <a
-          href="/"
-          className="btn btn-secondary btn-sm projects-back-btn"
-          onClick={(e) => {
-            e.preventDefault();
-            onBackHome();
-          }}
-        >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+        <Magnetic strength={0.12} maxOffset={4}>
+          <a
+            href="/"
+            className="btn btn-secondary btn-sm projects-back-btn"
+            onClick={(e) => {
+              e.preventDefault();
+              onBackHome();
+            }}
           >
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-          Back to Home
-        </a>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+            Back to Home
+          </a>
+        </Magnetic>
         <Heading id="all-projects-heading" level={1} variant="section">
           All Projects
         </Heading>
@@ -62,7 +64,9 @@ export function ProjectsPage({ onBackHome }: ProjectsPageProps) {
 
       <div className="projects-grid">
         {projectsData.featured.map((project) => (
-          <ProjectCard key={project.id} project={project} onSelect={handleProjectClick} layout="vertical" />
+          <Magnetic key={project.id} block strength={0.06} maxOffset={4}>
+            <ProjectCard project={project} onSelect={handleProjectClick} layout="vertical" />
+          </Magnetic>
         ))}
       </div>
 
@@ -73,7 +77,9 @@ export function ProjectsPage({ onBackHome }: ProjectsPageProps) {
           </Heading>
           <div className="projects-grid">
             {projectsData.additional.map((project) => (
-              <ProjectCard key={project.id} project={project} onSelect={handleProjectClick} layout="vertical" />
+              <Magnetic key={project.id} block strength={0.06} maxOffset={4}>
+                <ProjectCard project={project} onSelect={handleProjectClick} layout="vertical" />
+              </Magnetic>
             ))}
           </div>
         </div>

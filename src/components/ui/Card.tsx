@@ -24,7 +24,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       lg: 'p-8',
     };
     
-    const hoverClass = hoverable ? 'transition-all hover:shadow-lg hover:border-border-strong' : '';
+    const hoverClass = hoverable ? 'transition-all' : '';
     
     const combinedClass = `${variantClasses[variant]} ${paddingClasses[padding]} ${hoverClass} ${className}`.trim();
     

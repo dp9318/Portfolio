@@ -138,30 +138,10 @@ export function Navigation({ currentRoute, onNavigate }: NavigationProps) {
     }
   };
 
-  const handleBrandClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
-    setIsOpen(false);
-    if (currentRoute === '/projects') {
-      event.preventDefault();
-      onNavigate('/');
-    } else {
-      event.preventDefault();
-      scrollToTop();
-    }
-  };
-
   return (
     <nav className="navbar" role="navigation" aria-label="Main navigation">
       <div className="navbar-container container flex items-center justify-between">
-        <Magnetic strength={0.2} activeScale={1.03}>
-          <Link
-            href="/"
-            className="navbar-brand"
-            aria-label="Home"
-            onClick={handleBrandClick}
-          >
-            <span className="navbar-logo-sketch">DP</span>
-          </Link>
-        </Magnetic>
+        <span className="navbar-logo-sketch">Hi there!</span>
 
         {/* Desktop Navigation */}
         <div className="navbar-links">
@@ -174,7 +154,7 @@ export function Navigation({ currentRoute, onNavigate }: NavigationProps) {
               : link.href;
 
             return (
-              <Magnetic key={link.href} strength={0.2} activeScale={1.05}>
+              <Magnetic key={link.href} strength={0.12} maxOffset={4}>
                 <Link
                   href={resolvedHref}
                   className={`navbar-link ${isProjectsPage ? 'navbar-link-active' : ''}`.trim()}
@@ -189,28 +169,30 @@ export function Navigation({ currentRoute, onNavigate }: NavigationProps) {
         </div>
 
         {/* Mobile Menu Button */}
-        <button
-          ref={buttonRef}
-          type="button"
-          className="navbar-toggle"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          {isOpen ? (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          ) : (
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          )}
-        </button>
+        <Magnetic strength={0.12} maxOffset={3} className="navbar-toggle-magnetic">
+          <button
+            ref={buttonRef}
+            type="button"
+            className="navbar-toggle"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {isOpen ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
+          </button>
+        </Magnetic>
       </div>
 
       {/* Mobile Menu Panel */}
@@ -233,15 +215,16 @@ export function Navigation({ currentRoute, onNavigate }: NavigationProps) {
                 : link.href;
 
               return (
-                <Link
-                  key={link.href}
-                  href={resolvedHref}
-                  className="mobile-nav-link text-lg font-medium text-primary hover:text-accent transition-colors py-2"
-                  aria-current={isProjectsPage ? 'page' : undefined}
-                  onClick={(e) => handleLinkClick(e, link.href)}
-                >
-                  {link.label}
-                </Link>
+                <Magnetic key={link.href} block strength={0.1} maxOffset={4}>
+                  <Link
+                    href={resolvedHref}
+                    className="mobile-nav-link text-lg font-medium text-primary hover:text-accent transition-colors py-2"
+                    aria-current={isProjectsPage ? 'page' : undefined}
+                    onClick={(e) => handleLinkClick(e, link.href)}
+                  >
+                    {link.label}
+                  </Link>
+                </Magnetic>
               );
             })}
           </div>

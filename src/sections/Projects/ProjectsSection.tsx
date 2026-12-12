@@ -8,7 +8,7 @@ import { Section, Heading } from '../../components/ui';
 import { ProjectCard, ProjectDetailModal } from '../../components/projects';
 import { projectsData } from '../../data';
 import type { Project } from '../../data/types';
-import { useSmoothScroll } from '../../components/motion';
+import { useSmoothScroll, Magnetic } from '../../components/motion';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -74,39 +74,42 @@ export function ProjectsSection({ onSeeMore }: ProjectsSectionProps) {
 
         <div className="projects-list-horizontal">
           {homeFeaturedProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onSelect={handleProjectClick}
-              layout="horizontal"
-            />
+            <Magnetic key={project.id} block strength={0.06} maxOffset={4}>
+              <ProjectCard
+                project={project}
+                onSelect={handleProjectClick}
+                layout="horizontal"
+              />
+            </Magnetic>
           ))}
         </div>
 
         <div className="projects-see-more-wrapper">
-          <a
-            href="/projects"
-            className="btn btn-secondary btn-lg projects-see-more-btn"
-            onClick={(e) => {
-              e.preventDefault();
-              onSeeMore();
-            }}
-          >
-            see more
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          <Magnetic strength={0.12} maxOffset={4}>
+            <a
+              href="/projects"
+              className="btn btn-secondary btn-lg projects-see-more-btn"
+              onClick={(e) => {
+                e.preventDefault();
+                onSeeMore();
+              }}
             >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </a>
+              see more
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+            </a>
+          </Magnetic>
         </div>
 
         <ProjectDetailModal

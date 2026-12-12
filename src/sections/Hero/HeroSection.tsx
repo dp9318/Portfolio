@@ -48,22 +48,22 @@ export function HeroSection() {
             </div>
 
             <div className="intro-actions">
-              <Magnetic strength={0.25}>
+              <Magnetic strength={0.12} maxOffset={4}>
                 <Link href="#projects" className="btn btn-primary btn-lg">
                   View Projects
                 </Link>
               </Magnetic>
-              <Magnetic strength={0.25}>
+              <Magnetic strength={0.12} maxOffset={4}>
                 <Link href="#contact" className="btn btn-secondary btn-lg">
                   Contact Me
                 </Link>
               </Magnetic>
-              <Magnetic strength={0.25}>
+              <Magnetic strength={0.12} maxOffset={4}>
                 <Link href={profile.resumeUrl} external className="btn btn-secondary btn-lg">
                   View Resume
                 </Link>
               </Magnetic>
-              <Magnetic strength={0.25}>
+              <Magnetic strength={0.12} maxOffset={4}>
                 <Link href="https://github.com/dp9318" external className="btn btn-secondary btn-lg">
                   GitHub
                 </Link>
@@ -78,18 +78,20 @@ export function HeroSection() {
 
           {/* Right Column: Clean Hero Image */}
           <div className="intro-visual">
-            <div className="intro-polaroid-card">
-              {profile.profilePhoto && (
-                <div className="intro-photo-frame">
-                  <img
-                    src={profile.profilePhoto}
-                    alt="Dipankar Kumar - Software Engineer"
-                    className="intro-photo"
-                    loading="eager"
-                  />
-                </div>
-              )}
-            </div>
+            <Magnetic strength={0.08} maxOffset={5}>
+              <div className="intro-polaroid-card">
+                {profile.profilePhoto && (
+                  <div className="intro-photo-frame">
+                    <img
+                      src={profile.profilePhoto}
+                      alt="Dipankar Kumar - Software Engineer"
+                      className="intro-photo"
+                      loading="eager"
+                    />
+                  </div>
+                )}
+              </div>
+            </Magnetic>
           </div>
         </div>
       </div>

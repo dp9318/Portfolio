@@ -1,44 +1,47 @@
 import { useRef, useEffect, useCallback, ReactNode, MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
 
-interface MagneticProps {
+export interface MagneticProps {
   children: ReactNode;
+  /** Multiplier applied to pointer distance from element center. */
   strength?: number;
+  /** Hard clamp (in px) on horizontal/vertical pull to prevent adjacent elements from overlapping. */
+  maxOffset?: number;
+  /** Use block-level wrapper for full-width cards and grid/flex items. */
+  block?: boolean;
   className?: string;
-  activeScale?: number;
 }
 
-// Cached once at module level — never changes within a session
 const isCoarsePointer =
   typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
 
-const springConfig = { stiffness: 220, damping: 15, mass: 0.1 };
+function clamp(value: number, limit: number): number {
+  return Math.max(-limit, Math.min(limit, value));
+}
 
+/**
+ * Lightweight GPU-composited magnetic pull wrapper without Framer Motion spring overhead.
+ */
 export function Magnetic({
   children,
-  strength = 0.25,
+  strength = 0.12,
+  maxOffset = 4,
+  block = false,
   className = '',
-  activeScale = 1.05,
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const x = useSpring(rawX, springConfig);
-  const y = useSpring(rawY, springConfig);
-
   const rafRef = useRef<number | null>(null);
   const cachedRect = useRef<DOMRect | null>(null);
   const latestPointer = useRef({ x: 0, y: 0 });
 
-  // Cache bounding rect on mount and invalidate on resize
   useEffect(() => {
-    const updateRect = () => {
-      cachedRect.current = ref.current?.getBoundingClientRect() ?? null;
+    const invalidate = () => {
+      cachedRect.current = null;
     };
-    updateRect();
-    window.addEventListener('resize', updateRect, { passive: true });
+    window.addEventListener('resize', invalidate, { passive: true });
+    window.addEventListener('scroll', invalidate, { passive: true });
     return () => {
-      window.removeEventListener('resize', updateRect);
+      window.removeEventListener('resize', invalidate);
+      window.removeEventListener('scroll', invalidate);
       if (rafRef.current !== null) {
         cancelAnimationFrame(rafRef.current);
       }
@@ -46,24 +49,32 @@ export function Magnetic({
   }, []);
 
   const handleMouseEnter = useCallback(() => {
-    if (isCoarsePointer) return;
-    cachedRect.current = ref.current?.getBoundingClientRect() ?? null;
+    if (isCoarsePointer || !ref.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    cachedRect.current = ref.current.getBoundingClientRect();
   }, []);
 
   const handleMouseMove = useCallback(
     (e: MouseEvent<HTMLDivElement>) => {
-      if (isCoarsePointer) return;
+      if (isCoarsePointer || !ref.current) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
       latestPointer.current = { x: e.clientX, y: e.clientY };
       if (rafRef.current !== null) return;
+
       rafRef.current = requestAnimationFrame(() => {
         rafRef.current = null;
-        if (!cachedRect.current) return;
-        const { left, top, width, height } = cachedRect.current;
-        rawX.set((latestPointer.current.x - (left + width / 2)) * strength);
-        rawY.set((latestPointer.current.y - (top + height / 2)) * strength);
+        const el = ref.current;
+        if (!el) return;
+        const rect = cachedRect.current ?? el.getBoundingClientRect();
+        cachedRect.current = rect;
+
+        const dx = clamp((latestPointer.current.x - (rect.left + rect.width / 2)) * strength, maxOffset);
+        const dy = clamp((latestPointer.current.y - (rect.top + rect.height / 2)) * strength, maxOffset);
+        el.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
       });
     },
-    [strength, rawX, rawY]
+    [strength, maxOffset]
   );
 
   const handleMouseLeave = useCallback(() => {
@@ -71,23 +82,23 @@ export function Magnetic({
       cancelAnimationFrame(rafRef.current);
       rafRef.current = null;
     }
-    rawX.set(0);
-    rawY.set(0);
-  }, [rawX, rawY]);
+    cachedRect.current = null;
+    if (ref.current) {
+      ref.current.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+  }, []);
+
+  const layoutClass = block ? 'magnetic-wrap magnetic-wrap--block' : 'magnetic-wrap';
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      className={`inline-block ${className}`}
+      className={`${layoutClass} ${className}`.trim()}
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ x, y }}
-      whileHover={{ scale: activeScale }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: 'spring', ...springConfig }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

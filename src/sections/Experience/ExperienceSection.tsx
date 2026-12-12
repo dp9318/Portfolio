@@ -5,6 +5,7 @@ import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Section, Heading, Card, CardContent } from '../../components/ui';
+import { Magnetic } from '../../components/motion';
 import { experience, achievements } from '../../data';
 import type { ExperienceEntry } from '../../data/types';
 
@@ -66,51 +67,55 @@ export function ExperienceSection() {
         {/* Professional Experience */}
         <div className="experience-list" role="list" aria-label="Professional experience">
           {experience.map((entry: ExperienceEntry) => (
-            <Card key={entry.id} className="experience-entry" variant="default" role="listitem">
-              <CardContent>
-                <header className="entry-header">
-                  <h3 className="entry-role">{entry.role}</h3>
-                  <div className="entry-meta">
-                    <span className="entry-org">{entry.organization}</span>
-                    <span className="entry-period">{entry.period}</span>
-                    {entry.location && <span className="entry-location">{entry.location}</span>}
-                  </div>
-                </header>
-                <ul className="entry-responsibilities">
-                  {entry.responsibilities.map((resp: string, i: number) => (
-                    <li key={i}>{resp}</li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+            <Magnetic key={entry.id} block strength={0.06} maxOffset={4}>
+              <Card className="experience-entry" variant="default" role="listitem">
+                <CardContent>
+                  <header className="entry-header">
+                    <h3 className="entry-role">{entry.role}</h3>
+                    <div className="entry-meta">
+                      <span className="entry-org">{entry.organization}</span>
+                      <span className="entry-period">{entry.period}</span>
+                      {entry.location && <span className="entry-location">{entry.location}</span>}
+                    </div>
+                  </header>
+                  <ul className="entry-responsibilities">
+                    {entry.responsibilities.map((resp: string, i: number) => (
+                      <li key={i}>{resp}</li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            </Magnetic>
           ))}
         </div>
 
         {/* On-demand Community & Leadership Reveal */}
         <div className="section-toggle-wrapper">
-          <button
-            type="button"
-            className="btn btn-secondary section-toggle-btn"
-            onClick={() => setShowLeadership((prev) => !prev)}
-            aria-expanded={showLeadership}
-            aria-controls="community-leadership-panel"
-          >
-            <span>community and leadership</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className={`toggle-chevron ${showLeadership ? 'is-open' : ''}`}
+          <Magnetic strength={0.12} maxOffset={4}>
+            <button
+              type="button"
+              className="btn btn-secondary section-toggle-btn"
+              onClick={() => setShowLeadership((prev) => !prev)}
+              aria-expanded={showLeadership}
+              aria-controls="community-leadership-panel"
             >
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
+              <span>community and leadership</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className={`toggle-chevron ${showLeadership ? 'is-open' : ''}`}
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </Magnetic>
         </div>
 
         {showLeadership && (
@@ -127,13 +132,15 @@ export function ExperienceSection() {
             </Heading>
             <div className="achievements-grid" role="list" aria-label="Achievements">
               {achievements.map((achievement) => (
-                <Card key={achievement.id} className="experience-entry achievement-entry" variant="default" role="listitem">
-                  <CardContent>
-                    <h4 className="achievement-title">{achievement.title}</h4>
-                    <p className="achievement-description text-secondary">{achievement.description}</p>
-                    <p className="achievement-period text-caption text-muted">{achievement.period}</p>
-                  </CardContent>
-                </Card>
+                <Magnetic key={achievement.id} block strength={0.06} maxOffset={4}>
+                  <Card className="experience-entry achievement-entry" variant="default" role="listitem">
+                    <CardContent>
+                      <h4 className="achievement-title">{achievement.title}</h4>
+                      <p className="achievement-description text-secondary">{achievement.description}</p>
+                      <p className="achievement-period text-caption text-muted">{achievement.period}</p>
+                    </CardContent>
+                  </Card>
+                </Magnetic>
               ))}
             </div>
           </div>

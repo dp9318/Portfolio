@@ -1,12 +1,11 @@
-import { useEffect, useRef, createContext, useContext, ReactNode } from 'react';
-import Lenis from 'lenis';
+import { useEffect, useCallback, createContext, useContext, ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 interface SmoothScrollContextType {
-  lenis: Lenis | null;
+  lenis: null;
   scrollTo: (target: string | HTMLElement, offset?: number) => void;
   scrollToTop: (immediate?: boolean) => void;
   stop: () => void;
@@ -27,52 +26,12 @@ interface SmoothScrollProviderProps {
   children: ReactNode;
 }
 
+/**
+ * Uses native browser compositor scrolling (no wheel hijacking or per-frame JS ticker)
+ * so Chromium, Brave, and Firefox remain smooth while preserving modal scroll locking and anchor offsets.
+ */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
-  const lenisRef = useRef<Lenis | null>(null);
-
   useEffect(() => {
-    // Check if user prefers reduced motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    // Initialize Lenis with smooth desktop wheel and functional mobile touch
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5, // Mobile touch remains fully functional and natural
-      infinite: false,
-      prevent: (node: HTMLElement) => {
-        return (
-          node.hasAttribute?.('data-lenis-prevent') ||
-          node.hasAttribute?.('data-lenis-prevent-wheel') ||
-          node.hasAttribute?.('data-lenis-prevent-touch') ||
-          Boolean(node.closest?.('[data-lenis-prevent]')) ||
-          Boolean(node.closest?.('[data-lenis-prevent-wheel]')) ||
-          Boolean(node.closest?.('.modal-body')) ||
-          Boolean(node.closest?.('.modal'))
-        );
-      },
-    });
-
-    lenisRef.current = lenis;
-
-    // Synchronize Lenis scroll with GSAP ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const updateTicker = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(updateTicker);
-    gsap.ticker.lagSmoothing(0);
-
-    // Global in-page smooth anchor handler
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest('a');
       if (!target) return;
@@ -82,59 +41,59 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         const element = document.getElementById(id);
         if (element) {
           e.preventDefault();
-          lenis.scrollTo(element, { offset: -80 });
-          // Update URL hash without jumping
+          const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          const top = element.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({
+            top: Math.max(0, top),
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
           window.history.pushState(null, '', href);
         }
       }
     };
 
-    document.addEventListener('click', handleAnchorClick);
-
-    // Refresh ScrollTrigger when images load
     const handleResize = () => {
       ScrollTrigger.refresh();
     };
-    window.addEventListener('resize', handleResize);
+
+    document.addEventListener('click', handleAnchorClick);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     return () => {
       document.removeEventListener('click', handleAnchorClick);
       window.removeEventListener('resize', handleResize);
-      gsap.ticker.remove(updateTicker);
-      lenis.destroy();
-      lenisRef.current = null;
     };
   }, []);
 
-  const scrollTo = (target: string | HTMLElement, offset: number = -80) => {
+  const scrollTo = useCallback((target: string | HTMLElement, offset: number = -80) => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (lenisRef.current && !prefersReducedMotion) {
-      lenisRef.current.scrollTo(target, { offset });
-    } else {
-      const el = typeof target === 'string' ? document.querySelector(target) : target;
-      el?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    }
-  };
+    const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY + offset;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, []);
 
-  const scrollToTop = (immediate: boolean = false) => {
+  const scrollToTop = useCallback((immediate: boolean = false) => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: immediate || prefersReducedMotion });
-    } else {
-      window.scrollTo({ top: 0, behavior: immediate || prefersReducedMotion ? 'auto' : 'smooth' });
-    }
-  };
+    window.scrollTo({
+      top: 0,
+      behavior: immediate || prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, []);
 
-  const stop = () => {
-    lenisRef.current?.stop();
-  };
+  const stop = useCallback(() => {
+    document.body.style.overflow = 'hidden';
+  }, []);
 
-  const start = () => {
-    lenisRef.current?.start();
-  };
+  const start = useCallback(() => {
+    document.body.style.overflow = '';
+  }, []);
 
   return (
-    <SmoothScrollContext.Provider value={{ lenis: lenisRef.current, scrollTo, scrollToTop, stop, start }}>
+    <SmoothScrollContext.Provider value={{ lenis: null, scrollTo, scrollToTop, stop, start }}>
       {children}
     </SmoothScrollContext.Provider>
   );

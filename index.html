@@ -30,82 +30,35 @@
     </script>
   </head>
   <body>
-    <!-- Global SVG Filter Definitions for Authentic Porous Graphite Pencil Strokes (v2.6) -->
+    <!-- Lightweight Single-Pass SVG Filter Definitions for Chromium/Firefox Performance -->
     <svg style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none;" aria-hidden="true">
       <defs>
-        <!-- Primary 2B Graphite Pencil Stroke: organic hand waviness + paper-tooth porosity + lighter grazing ghost pass -->
-        <filter id="pencil-stroke-primary" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-          <!-- Secondary grazing lighter graphite pass (#75716A, offset + different pressure wave) -->
-          <feOffset in="SourceGraphic" dx="1.15" dy="1.0" result="ghostShift" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.024 0.019" numOctaves="3" seed="53" result="ghostWave" />
-          <feDisplacementMap in="ghostShift" in2="ghostWave" scale="3.9" xChannelSelector="R" yChannelSelector="G" result="ghostDisplaced" />
-          <feColorMatrix type="matrix" in="ghostDisplaced" values="
-            0 0 0 0 0.45
-            0 0 0 0 0.44
-            0 0 0 0 0.41
-            0 0 0 0.46 0" result="ghostPass" />
-
-          <!-- Primary 2B stroke: macro waviness + fine cold-press paper-tooth porosity -->
-          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.022" numOctaves="3" seed="11" result="macroNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="macroNoise" scale="3.3" xChannelSelector="R" yChannelSelector="G" result="displacedMacro" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.16 0.14" numOctaves="3" seed="87" result="microGrain" />
-          <feDisplacementMap in="displacedMacro" in2="microGrain" scale="1.2" xChannelSelector="G" yChannelSelector="B" result="roughStroke" />
-          <!-- Paper tooth density modulation (variable graphite contact on paper peaks) -->
-          <feTurbulence type="fractalNoise" baseFrequency="0.52" numOctaves="3" seed="71" result="paperTooth" />
-          <feColorMatrix type="matrix" in="paperTooth" values="
-            0 0 0 0 0
-            0 0 0 0 0
-            0 0 0 0 0
-            0 0 0 1.35 0.18" result="toothAlpha" />
-          <feComposite in="roughStroke" in2="toothAlpha" operator="in" result="porousPrimary" />
-
-          <feMerge>
-            <feMergeNode in="ghostPass" />
-            <feMergeNode in="porousPrimary" />
-          </feMerge>
+        <!-- Primary 2B Graphite Pencil Stroke: lightweight single-octave organic displacement -->
+        <filter id="pencil-stroke-primary" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.022 0.02" numOctaves="1" seed="11" result="macroNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="macroNoise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
         </filter>
 
-        <!-- Secondary Loose Sketch Pass (Wandering ghost line) -->
-        <filter id="pencil-stroke-secondary" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.03 0.06" numOctaves="3" seed="53" result="ghostNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="ghostNoise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+        <!-- Secondary Loose Sketch Pass -->
+        <filter id="pencil-stroke-secondary" x="-6%" y="-6%" width="112%" height="112%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="1" seed="53" result="ghostNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="ghostNoise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
         </filter>
 
-        <!-- Fine HB Technical Pencil Stroke (Buttons, chips, small elements - lighter lead + porous tooth) -->
-        <filter id="pencil-stroke-fine" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-          <feOffset in="SourceGraphic" dx="0.8" dy="0.7" result="hbShift" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.036 0.029" numOctaves="2" seed="41" result="hbGhostWave" />
-          <feDisplacementMap in="hbShift" in2="hbGhostWave" scale="2.1" xChannelSelector="R" yChannelSelector="G" result="hbGhostDisplaced" />
-          <feColorMatrix type="matrix" in="hbGhostDisplaced" values="
-            0 0 0 0 0.48
-            0 0 0 0 0.46
-            0 0 0 0 0.43
-            0 0 0 0.30 0" result="hbGhostPass" />
-
-          <feTurbulence type="fractalNoise" baseFrequency="0.032 0.028" numOctaves="3" seed="23" result="fineNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="fineNoise" scale="1.8" xChannelSelector="R" yChannelSelector="G" result="fineDisplaced" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.58" numOctaves="2" seed="31" result="fineTooth" />
-          <feColorMatrix type="matrix" in="fineTooth" values="
-            0 0 0 0 0
-            0 0 0 0 0
-            0 0 0 0 0
-            0 0 0 1.2 0.28" result="fineToothAlpha" />
-          <feComposite in="fineDisplaced" in2="fineToothAlpha" operator="in" result="porousHB" />
-
-          <feMerge>
-            <feMergeNode in="hbGhostPass" />
-            <feMergeNode in="porousHB" />
-          </feMerge>
+        <!-- Fine HB Technical Pencil Stroke -->
+        <filter id="pencil-stroke-fine" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.032 0.028" numOctaves="1" seed="23" result="fineNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="fineNoise" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
 
         <!-- Legacy aliases for backwards compatibility -->
-        <filter id="sketch-border" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.045 0.035" numOctaves="4" seed="3" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G" />
+        <filter id="sketch-border" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04 0.035" numOctaves="1" seed="3" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
         </filter>
-        <filter id="rough-edge" x="-10%" y="-10%" width="120%" height="120%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+        <filter id="rough-edge" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
     </svg>

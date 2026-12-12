@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { useSmoothScroll } from '../motion';
+import { Magnetic } from '../motion';
 
 const SCROLL_THRESHOLD = 380;
 
 export function ScrollToTop() {
   const [visible, setVisible] = useState(false);
-  const { lenis } = useSmoothScroll();
   const isScrollingRef = useRef(false);
   const timeoutRef = useRef<number | null>(null);
 
@@ -39,22 +38,10 @@ export function ScrollToTop() {
     }
 
     isScrollingRef.current = true;
-    if (lenis) {
-      lenis.scrollTo(0, {
-        duration: 0.95,
-        onComplete: () => {
-          isScrollingRef.current = false;
-        },
-      });
-      timeoutRef.current = window.setTimeout(() => {
-        isScrollingRef.current = false;
-      }, 1200);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      timeoutRef.current = window.setTimeout(() => {
-        isScrollingRef.current = false;
-      }, 900);
-    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    timeoutRef.current = window.setTimeout(() => {
+      isScrollingRef.current = false;
+    }, 900);
   };
 
   return (
@@ -67,32 +54,25 @@ export function ScrollToTop() {
       tabIndex={visible ? 0 : -1}
       title="Scroll to top"
     >
-      <svg
-        className="scroll-top-pencil-svg"
-        width="34"
-        height="72"
-        viewBox="0 0 38 80"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <defs>
-          <filter id="scroll-pencil-tooth" x="-20%" y="-15%" width="140%" height="130%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.06 0.04" numOctaves="2" seed="19" result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale="1.15" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </defs>
+      <Magnetic strength={0.14} maxOffset={4}>
+        <svg
+          className="scroll-top-pencil-svg"
+          width="34"
+          height="72"
+          viewBox="0 0 38 80"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          {/* Soft directional graphite paper smudge beneath & right of pencil */}
+          <g opacity="0.34" transform="translate(2.5, 3)">
+            <path
+              d="M 19 4 L 27.5 23 L 27.2 66 C 27.2 71.5 23.5 74.5 19 74.5 C 14.5 74.5 11.2 71.5 11.2 66 L 11 23 Z"
+              fill="#6E6A63"
+            />
+          </g>
 
-        {/* Soft directional graphite paper smudge beneath & right of pencil */}
-        <g opacity="0.34" transform="translate(2.5, 3)">
-          <path
-            d="M 19 4 L 27.5 23 L 27.2 66 C 27.2 71.5 23.5 74.5 19 74.5 C 14.5 74.5 11.2 71.5 11.2 66 L 11 23 Z"
-            fill="#6E6A63"
-            filter="url(#scroll-pencil-tooth)"
-          />
-        </g>
-
-        <g className="scroll-top-pencil-art" filter="url(#scroll-pencil-tooth)">
+          <g className="scroll-top-pencil-art">
           {/* Wooden cone collar */}
           <path
             d="M 19 5.5 L 26.8 23.2 C 24 22.2 21.8 23.8 19 22.8 C 16.2 23.8 14 22.2 11.2 23.2 Z"
@@ -197,6 +177,7 @@ export function ScrollToTop() {
           />
         </g>
       </svg>
+      </Magnetic>
     </button>
   );
 }

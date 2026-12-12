@@ -2,6 +2,7 @@
 /* ========================================================================== */
 
 import { Section, Heading, Card, CardContent, Tag } from '../../components/ui';
+import { Magnetic } from '../../components/motion';
 import { skills } from '../../data';
 import type { SkillGroup } from '../../data/types';
 
@@ -14,27 +15,31 @@ export function SkillsSection() {
 
       <div className="skills-grid">
         {skills.map((group: SkillGroup) => (
-          <Card key={group.category} className="skill-group" variant="default">
-            <CardContent className="skill-group-content">
-              <div className="skill-group-header">
-                <h3 className="skill-group-label">{group.label}</h3>
-                {group.note && (
-                  <Tag variant="status-learning" size="sm" className="skill-group-note">
-                    {group.note}
-                  </Tag>
-                )}
-              </div>
-              <ul className="skill-list">
-                {group.skills.map((skill) => (
-                  <li key={skill.name} className="skill-item">
-                    <Tag variant="default" size="md" className="skill-tag">
-                      {skill.name}
+          <Magnetic key={group.category} block strength={0.06} maxOffset={4}>
+            <Card className="skill-group" variant="default">
+              <CardContent className="skill-group-content">
+                <div className="skill-group-header">
+                  <h3 className="skill-group-label">{group.label}</h3>
+                  {group.note && (
+                    <Tag variant="status-learning" size="sm" className="skill-group-note">
+                      {group.note}
                     </Tag>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+                  )}
+                </div>
+                <ul className="skill-list">
+                  {group.skills.map((skill) => (
+                    <li key={skill.name} className="skill-item">
+                      <Magnetic strength={0.1} maxOffset={2.5}>
+                        <Tag variant="default" size="md" className="skill-tag">
+                          {skill.name}
+                        </Tag>
+                      </Magnetic>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          </Magnetic>
         ))}
       </div>
 
